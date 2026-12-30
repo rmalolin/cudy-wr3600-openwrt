@@ -1,0 +1,2494 @@
+{
+  "status": "experimental-reference-reconstruction-only",
+  "baseline_sha256": "a2ba3866cd20e9d76c78baf91f2dd9e04301aa4582f359236e8c502bc3b06aa2",
+  "instruction_substitutions": [
+    {
+      "text_offset": "0x77ac",
+      "before": "0xe3c5503f",
+      "after": "0xee1d5f70"
+    },
+    {
+      "text_offset": "0x77d4",
+      "before": "0xe595300c",
+      "after": "0xe1a03005"
+    },
+    {
+      "text_offset": "0x77d8",
+      "before": "0xe5933228",
+      "after": "0xe5933400"
+    },
+    {
+      "text_offset": "0x7a2c",
+      "before": "0xe300549c",
+      "after": "0xe300563c"
+    },
+    {
+      "text_offset": "0x7a54",
+      "before": "0xe592300c",
+      "after": "0xe5923204"
+    },
+    {
+      "text_offset": "0x7a5c",
+      "before": "0xe582300c",
+      "after": "0xe5823204"
+    },
+    {
+      "text_offset": "0x309dcc",
+      "before": "0xe3c3303f",
+      "after": "0xee1d3f70"
+    },
+    {
+      "text_offset": "0x30cb10",
+      "before": "0xe3c3303f",
+      "after": "0xee1d3f70"
+    },
+    {
+      "text_offset": "0x30cb30",
+      "before": "0xe5933008",
+      "after": "0xe3a034bf"
+    },
+    {
+      "text_offset": "0x30cbd8",
+      "before": "0xe5933008",
+      "after": "0xe3a034bf"
+    },
+    {
+      "text_offset": "0x30ccc8",
+      "before": "0xe5933008",
+      "after": "0xe3a034bf"
+    },
+    {
+      "text_offset": "0x30e198",
+      "before": "0xe593307c",
+      "after": "0xe5933070"
+    },
+    {
+      "text_offset": "0x30e270",
+      "before": "0xe28ece23",
+      "after": "0xe3a0b000"
+    },
+    {
+      "text_offset": "0x30e29c",
+      "before": "0xe1cca0d0",
+      "after": "0xe59ea2d8"
+    },
+    {
+      "text_offset": "0x30e518",
+      "before": "0xe300b49c",
+      "after": "0xe300b63c"
+    },
+    {
+      "text_offset": "0x30e534",
+      "before": "0xe592300c",
+      "after": "0xe5923204"
+    },
+    {
+      "text_offset": "0x30e53c",
+      "before": "0xe582300c",
+      "after": "0xe5823204"
+    },
+    {
+      "text_offset": "0x30f1f0",
+      "before": "0xe593318c",
+      "after": "0xe5933254"
+    },
+    {
+      "text_offset": "0x30f324",
+      "before": "0xe594218c",
+      "after": "0xe5942254"
+    },
+    {
+      "text_offset": "0x30f378",
+      "before": "0xe59401e0",
+      "after": "0xe5940298"
+    },
+    {
+      "text_offset": "0x30f37c",
+      "before": "0xe59411e4",
+      "after": "0xe3a01000"
+    },
+    {
+      "text_offset": "0x30f384",
+      "before": "0xe59431e8",
+      "after": "0xe594329c"
+    },
+    {
+      "text_offset": "0x30f39c",
+      "before": "0xe5941234",
+      "after": "0xe3a01000"
+    },
+    {
+      "text_offset": "0x30f3a4",
+      "before": "0xe5940230",
+      "after": "0xe59402d8"
+    },
+    {
+      "text_offset": "0x30f3ac",
+      "before": "0xe5943238",
+      "after": "0xe59432dc"
+    },
+    {
+      "text_offset": "0x30f3d8",
+      "before": "0xe594318c",
+      "after": "0xe5943254"
+    },
+    {
+      "text_offset": "0x30f3e4",
+      "before": "0xe5942190",
+      "after": "0xe5942258"
+    },
+    {
+      "text_offset": "0x30f444",
+      "before": "0xe594223c",
+      "after": "0xe3a02000"
+    },
+    {
+      "text_offset": "0x30f46c",
+      "before": "0xe59421ec",
+      "after": "0xe3a02000"
+    },
+    {
+      "text_offset": "0x30f4bc",
+      "before": "0xe594118c",
+      "after": "0xe5941254"
+    },
+    {
+      "text_offset": "0x30f4c0",
+      "before": "0xe5d22078",
+      "after": "0xe5d2206c"
+    },
+    {
+      "text_offset": "0x40d958",
+      "before": "0xe12fff33",
+      "after": "0xebfffffe"
+    },
+    {
+      "text_offset": "0x40daa0",
+      "before": "0xe12fff32",
+      "after": "0xebfffffe"
+    },
+    {
+      "text_offset": "0x45af98",
+      "before": "0xe3c33dff",
+      "after": "0xe1a00000"
+    },
+    {
+      "text_offset": "0x45afa0",
+      "before": "0xe3c3303f",
+      "after": "0xe1a00000"
+    },
+    {
+      "text_offset": "0x45afa4",
+      "before": "0xe593100c",
+      "after": "0xee1d1f70"
+    },
+    {
+      "text_offset": "0x45bec8",
+      "before": "0xe3c33dff",
+      "after": "0xe1a00000"
+    },
+    {
+      "text_offset": "0x45bed0",
+      "before": "0xe3c3303f",
+      "after": "0xe1a00000"
+    },
+    {
+      "text_offset": "0x45bed4",
+      "before": "0xe593100c",
+      "after": "0xee1d1f70"
+    },
+    {
+      "text_offset": "0x45cb10",
+      "before": "0xe3c33dff",
+      "after": "0xe1a00000"
+    },
+    {
+      "text_offset": "0x45cb18",
+      "before": "0xe3c3303f",
+      "after": "0xe1a00000"
+    },
+    {
+      "text_offset": "0x45cb20",
+      "before": "0xe593100c",
+      "after": "0xee1d1f70"
+    }
+  ],
+  "symbol_renames": [
+    {
+      "index": 24532,
+      "before": "pci_unregister_driver",
+      "after": "bcm419_pci_unregister_driver",
+      "string_offset": 319327
+    },
+    {
+      "index": 24541,
+      "before": "arm_copy_to_user",
+      "after": "bcm419_arm_copy_to_user",
+      "string_offset": 322301
+    },
+    {
+      "index": 24546,
+      "before": "register_netdev",
+      "after": "bcm_shim_register_netdev",
+      "string_offset": 319079
+    },
+    {
+      "index": 24549,
+      "before": "netif_rx_ni",
+      "after": "bcm419_mixed_netif_rx",
+      "string_offset": 322353
+    },
+    {
+      "index": 24560,
+      "before": "skb_put",
+      "after": "bcm419_mixed_skb_put",
+      "string_offset": 322375
+    },
+    {
+      "index": 24564,
+      "before": "cfg80211_del_sta_sinfo",
+      "after": "bcm419_cfg80211_del_sta_sinfo",
+      "string_offset": 320139
+    },
+    {
+      "index": 24565,
+      "before": "dev_get_by_name",
+      "after": "bcm_shim_dev_get_by_name_legacy",
+      "string_offset": 322189
+    },
+    {
+      "index": 24591,
+      "before": "arm_copy_from_user",
+      "after": "bcm419_arm_copy_from_user",
+      "string_offset": 322325
+    },
+    {
+      "index": 24593,
+      "before": "__kmalloc",
+      "after": "bcm419___kmalloc",
+      "string_offset": 319356
+    },
+    {
+      "index": 24647,
+      "before": "cfg80211_ibss_joined",
+      "after": "bcm419_cfg80211_ibss_joined",
+      "string_offset": 320169
+    },
+    {
+      "index": 24699,
+      "before": "ioremap",
+      "after": "bcm419_ioremap",
+      "string_offset": 319373
+    },
+    {
+      "index": 24701,
+      "before": "register_netdevice_notifier",
+      "after": "bcm_shim_register_netdevice_notifier",
+      "string_offset": 318971
+    },
+    {
+      "index": 24726,
+      "before": "cfg80211_ready_on_channel",
+      "after": "bcm419_cfg80211_ready_on_channel",
+      "string_offset": 320197
+    },
+    {
+      "index": 24747,
+      "before": "wiphy_apply_custom_regulatory",
+      "after": "bcm_shim_wiphy_apply_custom_regulatory",
+      "string_offset": 319231
+    },
+    {
+      "index": 24755,
+      "before": "alloc_netdev_mqs",
+      "after": "bcm_shim_alloc_netdev_mqs",
+      "string_offset": 319051
+    },
+    {
+      "index": 24782,
+      "before": "__cfg80211_alloc_reply_skb",
+      "after": "bcm419___cfg80211_alloc_reply_skb",
+      "string_offset": 320230
+    },
+    {
+      "index": 24786,
+      "before": "cfg80211_new_sta",
+      "after": "bcm419_cfg80211_new_sta",
+      "string_offset": 320264
+    },
+    {
+      "index": 24790,
+      "before": "wiphy_new_nm",
+      "after": "bcm_shim_wiphy_new_nm",
+      "string_offset": 319135
+    },
+    {
+      "index": 24811,
+      "before": "netif_rx",
+      "after": "bcm419_mixed_netif_rx",
+      "string_offset": 322396
+    },
+    {
+      "index": 24814,
+      "before": "genl_register_family",
+      "after": "bcm419_genl_register_family",
+      "string_offset": 322221
+    },
+    {
+      "index": 24827,
+      "before": "___pskb_trim",
+      "after": "bcm419_mixed____pskb_trim",
+      "string_offset": 322418
+    },
+    {
+      "index": 24834,
+      "before": "wiphy_unregister",
+      "after": "bcm_shim_wiphy_unregister",
+      "string_offset": 319203
+    },
+    {
+      "index": 24836,
+      "before": "eth_type_trans",
+      "after": "bcm419_mixed_eth_type_trans",
+      "string_offset": 322444
+    },
+    {
+      "index": 24843,
+      "before": "cfg80211_remain_on_channel_expired",
+      "after": "bcm419_cfg80211_remain_on_channel_expired",
+      "string_offset": 320288
+    },
+    {
+      "index": 24867,
+      "before": "__alloc_skb",
+      "after": "bcm419___alloc_skb",
+      "string_offset": 319388
+    },
+    {
+      "index": 24878,
+      "before": "skb_pull",
+      "after": "bcm419_mixed_skb_pull",
+      "string_offset": 322472
+    },
+    {
+      "index": 24910,
+      "before": "unregister_netdevice_notifier",
+      "after": "bcm_shim_unregister_netdevice_notifier",
+      "string_offset": 319011
+    },
+    {
+      "index": 24921,
+      "before": "skb_cb_zero",
+      "after": "bcm419_skb_cb_zero",
+      "string_offset": 322494
+    },
+    {
+      "index": 24950,
+      "before": "kmem_cache_alloc",
+      "after": "bcm419_kmem_cache_alloc",
+      "string_offset": 319407
+    },
+    {
+      "index": 24960,
+      "before": "cfg80211_disconnected",
+      "after": "bcm419_cfg80211_disconnected",
+      "string_offset": 320330
+    },
+    {
+      "index": 24980,
+      "before": "cfg80211_cqm_rssi_notify",
+      "after": "bcm419_cfg80211_cqm_rssi_notify",
+      "string_offset": 320359
+    },
+    {
+      "index": 24992,
+      "before": "__cfg80211_send_event_skb",
+      "after": "bcm419___cfg80211_send_event_skb",
+      "string_offset": 320391
+    },
+    {
+      "index": 24993,
+      "before": "cfg80211_michael_mic_failure",
+      "after": "bcm419_cfg80211_michael_mic_failure",
+      "string_offset": 320424
+    },
+    {
+      "index": 24996,
+      "before": "regulatory_hint",
+      "after": "bcm_shim_regulatory_hint",
+      "string_offset": 319271
+    },
+    {
+      "index": 25007,
+      "before": "skb_copy",
+      "after": "bcm419_skb_copy",
+      "string_offset": 319431
+    },
+    {
+      "index": 25022,
+      "before": "kmemdup",
+      "after": "bcm419_kmemdup",
+      "string_offset": 319447
+    },
+    {
+      "index": 25030,
+      "before": "__netdev_alloc_skb",
+      "after": "bcm419___netdev_alloc_skb",
+      "string_offset": 319462
+    },
+    {
+      "index": 25032,
+      "before": "__pci_register_driver",
+      "after": "bcm419___pci_register_driver",
+      "string_offset": 319488
+    },
+    {
+      "index": 25036,
+      "before": "genlmsg_put",
+      "after": "bcm419_genlmsg_put",
+      "string_offset": 322249
+    },
+    {
+      "index": 25040,
+      "before": "warn_slowpath_fmt",
+      "after": "bcm_shim_warn_slowpath_fmt",
+      "string_offset": 319299
+    },
+    {
+      "index": 25071,
+      "before": "wiphy_register",
+      "after": "bcm_shim_wiphy_register",
+      "string_offset": 319159
+    },
+    {
+      "index": 25073,
+      "before": "wiphy_free",
+      "after": "bcm_shim_wiphy_free",
+      "string_offset": 319183
+    },
+    {
+      "index": 25095,
+      "before": "skb_trim",
+      "after": "bcm419_mixed_skb_trim",
+      "string_offset": 322513
+    },
+    {
+      "index": 25101,
+      "before": "skb_push",
+      "after": "bcm419_mixed_skb_push",
+      "string_offset": 322535
+    },
+    {
+      "index": 25113,
+      "before": "genl_unregister_family",
+      "after": "bcm419_genl_unregister_family",
+      "string_offset": 322268
+    },
+    {
+      "index": 25120,
+      "before": "unregister_netdev",
+      "after": "bcm_shim_unregister_netdev",
+      "string_offset": 319107
+    },
+    {
+      "index": 25134,
+      "before": "__cfg80211_alloc_event_skb",
+      "after": "bcm419___cfg80211_alloc_event_skb",
+      "string_offset": 319517
+    }
+  ],
+  "added_undefined_function_symbols": [
+    {
+      "name": "bcm_shim_open_trace_0",
+      "string_offset": 319551
+    },
+    {
+      "name": "bcm_shim_open_trace_1",
+      "string_offset": 319573
+    },
+    {
+      "name": "bcm_shim_open_trace_2",
+      "string_offset": 319595
+    },
+    {
+      "name": "bcm_shim_open_trace_3",
+      "string_offset": 319617
+    },
+    {
+      "name": "bcm_shim_open_trace_4",
+      "string_offset": 319639
+    },
+    {
+      "name": "bcm_shim_open_trace_5",
+      "string_offset": 319661
+    },
+    {
+      "name": "bcm_shim_open_trace_6",
+      "string_offset": 319683
+    },
+    {
+      "name": "bcm_shim_open_trace_7",
+      "string_offset": 319705
+    },
+    {
+      "name": "bcm_shim_open_trace_8",
+      "string_offset": 319727
+    },
+    {
+      "name": "bcm_shim_open_trace_9",
+      "string_offset": 319749
+    },
+    {
+      "name": "bcm_shim_open_trace_10",
+      "string_offset": 319771
+    },
+    {
+      "name": "bcm_shim_open_trace_11",
+      "string_offset": 319794
+    },
+    {
+      "name": "bcm_shim_open_trace_12",
+      "string_offset": 319817
+    },
+    {
+      "name": "bcm_shim_open_trace_13",
+      "string_offset": 319840
+    },
+    {
+      "name": "bcm_shim_open_trace_14",
+      "string_offset": 319863
+    },
+    {
+      "name": "bcm_shim_open_trace_15",
+      "string_offset": 319886
+    },
+    {
+      "name": "bcm_shim_open_trace_16",
+      "string_offset": 319909
+    },
+    {
+      "name": "bcm_shim_open_trace_17",
+      "string_offset": 319932
+    },
+    {
+      "name": "bcm_shim_open_trace_18",
+      "string_offset": 319955
+    },
+    {
+      "name": "bcm_shim_open_trace_19",
+      "string_offset": 319978
+    },
+    {
+      "name": "bcm_shim_open_trace_20",
+      "string_offset": 320001
+    },
+    {
+      "name": "bcm_shim_open_trace_21",
+      "string_offset": 320024
+    },
+    {
+      "name": "bcm_shim_open_trace_22",
+      "string_offset": 320047
+    },
+    {
+      "name": "bcm_shim_open_trace_23",
+      "string_offset": 320070
+    },
+    {
+      "name": "bcm_shim_open_trace_24",
+      "string_offset": 320093
+    },
+    {
+      "name": "bcm_shim_open_trace_25",
+      "string_offset": 320116
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63b294",
+      "string_offset": 320463
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63b2cc",
+      "string_offset": 320488
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63b380",
+      "string_offset": 320513
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63b3fc",
+      "string_offset": 320538
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63b4a4",
+      "string_offset": 320563
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63b514",
+      "string_offset": 320588
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63b5bc",
+      "string_offset": 320613
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63b674",
+      "string_offset": 320638
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63b8cc",
+      "string_offset": 320663
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63b918",
+      "string_offset": 320688
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63b968",
+      "string_offset": 320713
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63ba98",
+      "string_offset": 320738
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63bc10",
+      "string_offset": 320763
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63bd68",
+      "string_offset": 320788
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63bec4",
+      "string_offset": 320813
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63bfe4",
+      "string_offset": 320838
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63c0fc",
+      "string_offset": 320863
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63c230",
+      "string_offset": 320888
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63c2f0",
+      "string_offset": 320913
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63c358",
+      "string_offset": 320938
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63c3bc",
+      "string_offset": 320963
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63c404",
+      "string_offset": 320988
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63c45c",
+      "string_offset": 321013
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63c4a0",
+      "string_offset": 321038
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63c518",
+      "string_offset": 321063
+    },
+    {
+      "name": "bcm_shim_ap_trylock_bh",
+      "string_offset": 321088
+    },
+    {
+      "name": "bcm_shim_ap_mutex_lock",
+      "string_offset": 321111
+    },
+    {
+      "name": "bcm_shim_ap_mutex_unlock",
+      "string_offset": 321134
+    },
+    {
+      "name": "bcm_shim_ap_spin_lock",
+      "string_offset": 321159
+    },
+    {
+      "name": "bcm_shim_ap_spin_lock",
+      "string_offset": 321181
+    },
+    {
+      "name": "bcm_shim_ap_spin_lock",
+      "string_offset": 321203
+    },
+    {
+      "name": "bcm_shim_ap_spin_lock",
+      "string_offset": 321225
+    },
+    {
+      "name": "bcm_shim_ap_spin_lock",
+      "string_offset": 321247
+    },
+    {
+      "name": "bcm_shim_ap_spin_lock",
+      "string_offset": 321269
+    },
+    {
+      "name": "bcm_shim_ap_spin_unlock",
+      "string_offset": 321291
+    },
+    {
+      "name": "bcm_shim_ap_spin_unlock",
+      "string_offset": 321315
+    },
+    {
+      "name": "bcm_shim_ap_spin_unlock",
+      "string_offset": 321339
+    },
+    {
+      "name": "bcm_shim_ap_spin_unlock",
+      "string_offset": 321363
+    },
+    {
+      "name": "bcm_shim_ap_spin_unlock",
+      "string_offset": 321387
+    },
+    {
+      "name": "bcm_shim_ap_spin_unlock",
+      "string_offset": 321411
+    },
+    {
+      "name": "bcm_shim_ap_spin_unlock",
+      "string_offset": 321435
+    },
+    {
+      "name": "bcm_shim_ap_spin_unlock",
+      "string_offset": 321459
+    },
+    {
+      "name": "bcm_shim_ap_spin_unlock",
+      "string_offset": 321483
+    },
+    {
+      "name": "bcm_shim_ap_spin_unlock",
+      "string_offset": 321507
+    },
+    {
+      "name": "bcm_shim_ap_spin_unlock",
+      "string_offset": 321531
+    },
+    {
+      "name": "bcm_shim_ap_reinit_383b34",
+      "string_offset": 321555
+    },
+    {
+      "name": "bcm_shim_ap_reinit_383b58",
+      "string_offset": 321581
+    },
+    {
+      "name": "bcm_shim_ap_reinit_382d30",
+      "string_offset": 321607
+    },
+    {
+      "name": "bcm_shim_ap_reinit_382d60",
+      "string_offset": 321633
+    },
+    {
+      "name": "bcm_shim_ap_reinit_382d98",
+      "string_offset": 321659
+    },
+    {
+      "name": "bcm_shim_ap_reinit_382dac",
+      "string_offset": 321685
+    },
+    {
+      "name": "bcm_shim_ap_reinit_3d324c",
+      "string_offset": 321711
+    },
+    {
+      "name": "bcm_shim_ap_reinit_3d3254",
+      "string_offset": 321737
+    },
+    {
+      "name": "bcm_shim_ap_reinit_3d2b18",
+      "string_offset": 321763
+    },
+    {
+      "name": "bcm_shim_ap_reinit_3d2bc8",
+      "string_offset": 321789
+    },
+    {
+      "name": "bcm_shim_ap_reinit_3d2dac",
+      "string_offset": 321815
+    },
+    {
+      "name": "bcm_shim_ap_reinit_3d30a0",
+      "string_offset": 321841
+    },
+    {
+      "name": "bcm_shim_ap_reinit_3d3160",
+      "string_offset": 321867
+    },
+    {
+      "name": "bcm_shim_ap_reinit_3d30e0",
+      "string_offset": 321893
+    },
+    {
+      "name": "bcm_shim_ap_reinit_3d3110",
+      "string_offset": 321919
+    },
+    {
+      "name": "bcm_shim_ap_reinit_3d32d0",
+      "string_offset": 321945
+    },
+    {
+      "name": "bcm_shim_ap_reinit_3d32e0",
+      "string_offset": 321971
+    },
+    {
+      "name": "bcm_shim_ap_cubby_deinit",
+      "string_offset": 321997
+    },
+    {
+      "name": "bcm_shim_ap_cubby_init",
+      "string_offset": 322022
+    },
+    {
+      "name": "bcm_shim_ap_rx_free",
+      "string_offset": 322045
+    },
+    {
+      "name": "bcm_shim_ap_rx_free",
+      "string_offset": 322065
+    },
+    {
+      "name": "bcm_shim_ap_rx_phys",
+      "string_offset": 322085
+    },
+    {
+      "name": "bcm_shim_ap_rx_phys",
+      "string_offset": 322105
+    },
+    {
+      "name": "bcm_shim_ap_rx_phys",
+      "string_offset": 322125
+    },
+    {
+      "name": "bcm_shim_ap_rx_phys",
+      "string_offset": 322145
+    },
+    {
+      "name": "bcm_shim_ap_rx_pool_get",
+      "string_offset": 322165
+    }
+  ],
+  "appended_strings": [
+    {
+      "name": "bcm_shim_register_netdevice_notifier",
+      "offset": 318971,
+      "terminating_nuls": 4
+    },
+    {
+      "name": "bcm_shim_unregister_netdevice_notifier",
+      "offset": 319011,
+      "terminating_nuls": 2
+    },
+    {
+      "name": "bcm_shim_alloc_netdev_mqs",
+      "offset": 319051,
+      "terminating_nuls": 3
+    },
+    {
+      "name": "bcm_shim_register_netdev",
+      "offset": 319079,
+      "terminating_nuls": 4
+    },
+    {
+      "name": "bcm_shim_unregister_netdev",
+      "offset": 319107,
+      "terminating_nuls": 2
+    },
+    {
+      "name": "bcm_shim_wiphy_new_nm",
+      "offset": 319135,
+      "terminating_nuls": 3
+    },
+    {
+      "name": "bcm_shim_wiphy_register",
+      "offset": 319159,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_wiphy_free",
+      "offset": 319183,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_wiphy_unregister",
+      "offset": 319203,
+      "terminating_nuls": 3
+    },
+    {
+      "name": "bcm_shim_wiphy_apply_custom_regulatory",
+      "offset": 319231,
+      "terminating_nuls": 2
+    },
+    {
+      "name": "bcm_shim_regulatory_hint",
+      "offset": 319271,
+      "terminating_nuls": 4
+    },
+    {
+      "name": "bcm_shim_warn_slowpath_fmt",
+      "offset": 319299,
+      "terminating_nuls": 2
+    },
+    {
+      "name": "bcm419_pci_unregister_driver",
+      "offset": 319327,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm419___kmalloc",
+      "offset": 319356,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm419_ioremap",
+      "offset": 319373,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm419___alloc_skb",
+      "offset": 319388,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm419_kmem_cache_alloc",
+      "offset": 319407,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm419_skb_copy",
+      "offset": 319431,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm419_kmemdup",
+      "offset": 319447,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm419___netdev_alloc_skb",
+      "offset": 319462,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm419___pci_register_driver",
+      "offset": 319488,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm419___cfg80211_alloc_event_skb",
+      "offset": 319517,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_open_trace_0",
+      "offset": 319551,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_open_trace_1",
+      "offset": 319573,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_open_trace_2",
+      "offset": 319595,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_open_trace_3",
+      "offset": 319617,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_open_trace_4",
+      "offset": 319639,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_open_trace_5",
+      "offset": 319661,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_open_trace_6",
+      "offset": 319683,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_open_trace_7",
+      "offset": 319705,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_open_trace_8",
+      "offset": 319727,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_open_trace_9",
+      "offset": 319749,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_open_trace_10",
+      "offset": 319771,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_open_trace_11",
+      "offset": 319794,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_open_trace_12",
+      "offset": 319817,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_open_trace_13",
+      "offset": 319840,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_open_trace_14",
+      "offset": 319863,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_open_trace_15",
+      "offset": 319886,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_open_trace_16",
+      "offset": 319909,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_open_trace_17",
+      "offset": 319932,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_open_trace_18",
+      "offset": 319955,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_open_trace_19",
+      "offset": 319978,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_open_trace_20",
+      "offset": 320001,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_open_trace_21",
+      "offset": 320024,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_open_trace_22",
+      "offset": 320047,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_open_trace_23",
+      "offset": 320070,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_open_trace_24",
+      "offset": 320093,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_open_trace_25",
+      "offset": 320116,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm419_cfg80211_del_sta_sinfo",
+      "offset": 320139,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm419_cfg80211_ibss_joined",
+      "offset": 320169,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm419_cfg80211_ready_on_channel",
+      "offset": 320197,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm419___cfg80211_alloc_reply_skb",
+      "offset": 320230,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm419_cfg80211_new_sta",
+      "offset": 320264,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm419_cfg80211_remain_on_channel_expired",
+      "offset": 320288,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm419_cfg80211_disconnected",
+      "offset": 320330,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm419_cfg80211_cqm_rssi_notify",
+      "offset": 320359,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm419___cfg80211_send_event_skb",
+      "offset": 320391,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm419_cfg80211_michael_mic_failure",
+      "offset": 320424,
+      "terminating_nuls": 4
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63b294",
+      "offset": 320463,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63b2cc",
+      "offset": 320488,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63b380",
+      "offset": 320513,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63b3fc",
+      "offset": 320538,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63b4a4",
+      "offset": 320563,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63b514",
+      "offset": 320588,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63b5bc",
+      "offset": 320613,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63b674",
+      "offset": 320638,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63b8cc",
+      "offset": 320663,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63b918",
+      "offset": 320688,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63b968",
+      "offset": 320713,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63ba98",
+      "offset": 320738,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63bc10",
+      "offset": 320763,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63bd68",
+      "offset": 320788,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63bec4",
+      "offset": 320813,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63bfe4",
+      "offset": 320838,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63c0fc",
+      "offset": 320863,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63c230",
+      "offset": 320888,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63c2f0",
+      "offset": 320913,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63c358",
+      "offset": 320938,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63c3bc",
+      "offset": 320963,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63c404",
+      "offset": 320988,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63c45c",
+      "offset": 321013,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63c4a0",
+      "offset": 321038,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_ioctl_63c518",
+      "offset": 321063,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_trylock_bh",
+      "offset": 321088,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_mutex_lock",
+      "offset": 321111,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_mutex_unlock",
+      "offset": 321134,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_spin_lock",
+      "offset": 321159,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_spin_lock",
+      "offset": 321181,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_spin_lock",
+      "offset": 321203,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_spin_lock",
+      "offset": 321225,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_spin_lock",
+      "offset": 321247,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_spin_lock",
+      "offset": 321269,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_spin_unlock",
+      "offset": 321291,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_spin_unlock",
+      "offset": 321315,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_spin_unlock",
+      "offset": 321339,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_spin_unlock",
+      "offset": 321363,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_spin_unlock",
+      "offset": 321387,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_spin_unlock",
+      "offset": 321411,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_spin_unlock",
+      "offset": 321435,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_spin_unlock",
+      "offset": 321459,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_spin_unlock",
+      "offset": 321483,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_spin_unlock",
+      "offset": 321507,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_spin_unlock",
+      "offset": 321531,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_reinit_383b34",
+      "offset": 321555,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_reinit_383b58",
+      "offset": 321581,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_reinit_382d30",
+      "offset": 321607,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_reinit_382d60",
+      "offset": 321633,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_reinit_382d98",
+      "offset": 321659,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_reinit_382dac",
+      "offset": 321685,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_reinit_3d324c",
+      "offset": 321711,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_reinit_3d3254",
+      "offset": 321737,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_reinit_3d2b18",
+      "offset": 321763,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_reinit_3d2bc8",
+      "offset": 321789,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_reinit_3d2dac",
+      "offset": 321815,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_reinit_3d30a0",
+      "offset": 321841,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_reinit_3d3160",
+      "offset": 321867,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_reinit_3d30e0",
+      "offset": 321893,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_reinit_3d3110",
+      "offset": 321919,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_reinit_3d32d0",
+      "offset": 321945,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_reinit_3d32e0",
+      "offset": 321971,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_cubby_deinit",
+      "offset": 321997,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_cubby_init",
+      "offset": 322022,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_rx_free",
+      "offset": 322045,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_rx_free",
+      "offset": 322065,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_rx_phys",
+      "offset": 322085,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_rx_phys",
+      "offset": 322105,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_rx_phys",
+      "offset": 322125,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_rx_phys",
+      "offset": 322145,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_ap_rx_pool_get",
+      "offset": 322165,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm_shim_dev_get_by_name_legacy",
+      "offset": 322189,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm419_genl_register_family",
+      "offset": 322221,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm419_genlmsg_put",
+      "offset": 322249,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm419_genl_unregister_family",
+      "offset": 322268,
+      "terminating_nuls": 4
+    },
+    {
+      "name": "bcm419_arm_copy_to_user",
+      "offset": 322301,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm419_arm_copy_from_user",
+      "offset": 322325,
+      "terminating_nuls": 3
+    },
+    {
+      "name": "bcm419_mixed_netif_rx",
+      "offset": 322353,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm419_mixed_skb_put",
+      "offset": 322375,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm419_mixed_netif_rx",
+      "offset": 322396,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm419_mixed____pskb_trim",
+      "offset": 322418,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm419_mixed_eth_type_trans",
+      "offset": 322444,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm419_mixed_skb_pull",
+      "offset": 322472,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm419_skb_cb_zero",
+      "offset": 322494,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm419_mixed_skb_trim",
+      "offset": 322513,
+      "terminating_nuls": 1
+    },
+    {
+      "name": "bcm419_mixed_skb_push",
+      "offset": 322535,
+      "terminating_nuls": 1
+    }
+  ],
+  "relocation_retargets": [
+    {
+      "index": 65102,
+      "text_offset": "0x258ad0",
+      "type": 28,
+      "before_symbol_index": 24816,
+      "before_symbol": "linux_pktfree",
+      "after_symbol_index": 25238,
+      "after_symbol": "bcm_shim_ap_rx_free"
+    },
+    {
+      "index": 65105,
+      "text_offset": "0x258c14",
+      "type": 28,
+      "before_symbol_index": 24816,
+      "before_symbol": "linux_pktfree",
+      "after_symbol_index": 25239,
+      "after_symbol": "bcm_shim_ap_rx_free"
+    },
+    {
+      "index": 65144,
+      "text_offset": "0x259a48",
+      "type": 28,
+      "before_symbol_index": 25006,
+      "before_symbol": "pktpool_get_ext",
+      "after_symbol_index": 25244,
+      "after_symbol": "bcm_shim_ap_rx_pool_get"
+    },
+    {
+      "index": 65145,
+      "text_offset": "0x259adc",
+      "type": 28,
+      "before_symbol_index": 25009,
+      "before_symbol": "osl_get_virt_to_phys",
+      "after_symbol_index": 25240,
+      "after_symbol": "bcm_shim_ap_rx_phys"
+    },
+    {
+      "index": 65157,
+      "text_offset": "0x259f54",
+      "type": 28,
+      "before_symbol_index": 25009,
+      "before_symbol": "osl_get_virt_to_phys",
+      "after_symbol_index": 25241,
+      "after_symbol": "bcm_shim_ap_rx_phys"
+    },
+    {
+      "index": 65165,
+      "text_offset": "0x25a1ac",
+      "type": 28,
+      "before_symbol_index": 25009,
+      "before_symbol": "osl_get_virt_to_phys",
+      "after_symbol_index": 25242,
+      "after_symbol": "bcm_shim_ap_rx_phys"
+    },
+    {
+      "index": 65170,
+      "text_offset": "0x25a3b4",
+      "type": 28,
+      "before_symbol_index": 25009,
+      "before_symbol": "osl_get_virt_to_phys",
+      "after_symbol_index": 25243,
+      "after_symbol": "bcm_shim_ap_rx_phys"
+    },
+    {
+      "index": 89351,
+      "text_offset": "0x2f8bb4",
+      "type": 28,
+      "before_symbol_index": 24530,
+      "before_symbol": "mutex_lock",
+      "after_symbol_index": 25200,
+      "after_symbol": "bcm_shim_ap_mutex_lock"
+    },
+    {
+      "index": 89362,
+      "text_offset": "0x2f8c44",
+      "type": 28,
+      "before_symbol_index": 24539,
+      "before_symbol": "_raw_spin_lock_irqsave",
+      "after_symbol_index": 25202,
+      "after_symbol": "bcm_shim_ap_spin_lock"
+    },
+    {
+      "index": 89363,
+      "text_offset": "0x2f8cbc",
+      "type": 28,
+      "before_symbol_index": 24907,
+      "before_symbol": "_raw_spin_unlock_irqrestore",
+      "after_symbol_index": 25208,
+      "after_symbol": "bcm_shim_ap_spin_unlock"
+    },
+    {
+      "index": 89364,
+      "text_offset": "0x2f8cd4",
+      "type": 28,
+      "before_symbol_index": 24636,
+      "before_symbol": "mutex_unlock",
+      "after_symbol_index": 25201,
+      "after_symbol": "bcm_shim_ap_mutex_unlock"
+    },
+    {
+      "index": 89373,
+      "text_offset": "0x2f8dc8",
+      "type": 28,
+      "before_symbol_index": 24907,
+      "before_symbol": "_raw_spin_unlock_irqrestore",
+      "after_symbol_index": 25209,
+      "after_symbol": "bcm_shim_ap_spin_unlock"
+    },
+    {
+      "index": 89374,
+      "text_offset": "0x2f8e3c",
+      "type": 28,
+      "before_symbol_index": 24539,
+      "before_symbol": "_raw_spin_lock_irqsave",
+      "after_symbol_index": 25203,
+      "after_symbol": "bcm_shim_ap_spin_lock"
+    },
+    {
+      "index": 89375,
+      "text_offset": "0x2f8eb4",
+      "type": 28,
+      "before_symbol_index": 24907,
+      "before_symbol": "_raw_spin_unlock_irqrestore",
+      "after_symbol_index": 25210,
+      "after_symbol": "bcm_shim_ap_spin_unlock"
+    },
+    {
+      "index": 89385,
+      "text_offset": "0x2f8f18",
+      "type": 28,
+      "before_symbol_index": 24539,
+      "before_symbol": "_raw_spin_lock_irqsave",
+      "after_symbol_index": 25204,
+      "after_symbol": "bcm_shim_ap_spin_lock"
+    },
+    {
+      "index": 89386,
+      "text_offset": "0x2f8f8c",
+      "type": 28,
+      "before_symbol_index": 24907,
+      "before_symbol": "_raw_spin_unlock_irqrestore",
+      "after_symbol_index": 25211,
+      "after_symbol": "bcm_shim_ap_spin_unlock"
+    },
+    {
+      "index": 89388,
+      "text_offset": "0x2f9004",
+      "type": 28,
+      "before_symbol_index": 24539,
+      "before_symbol": "_raw_spin_lock_irqsave",
+      "after_symbol_index": 25205,
+      "after_symbol": "bcm_shim_ap_spin_lock"
+    },
+    {
+      "index": 89389,
+      "text_offset": "0x2f907c",
+      "type": 28,
+      "before_symbol_index": 24907,
+      "before_symbol": "_raw_spin_unlock_irqrestore",
+      "after_symbol_index": 25212,
+      "after_symbol": "bcm_shim_ap_spin_unlock"
+    },
+    {
+      "index": 89390,
+      "text_offset": "0x2f90a0",
+      "type": 28,
+      "before_symbol_index": 24539,
+      "before_symbol": "_raw_spin_lock_irqsave",
+      "after_symbol_index": 25206,
+      "after_symbol": "bcm_shim_ap_spin_lock"
+    },
+    {
+      "index": 89391,
+      "text_offset": "0x2f9110",
+      "type": 28,
+      "before_symbol_index": 24907,
+      "before_symbol": "_raw_spin_unlock_irqrestore",
+      "after_symbol_index": 25213,
+      "after_symbol": "bcm_shim_ap_spin_unlock"
+    },
+    {
+      "index": 89407,
+      "text_offset": "0x2f91ec",
+      "type": 28,
+      "before_symbol_index": 24907,
+      "before_symbol": "_raw_spin_unlock_irqrestore",
+      "after_symbol_index": 25214,
+      "after_symbol": "bcm_shim_ap_spin_unlock"
+    },
+    {
+      "index": 89408,
+      "text_offset": "0x2f9224",
+      "type": 28,
+      "before_symbol_index": 24539,
+      "before_symbol": "_raw_spin_lock_irqsave",
+      "after_symbol_index": 25207,
+      "after_symbol": "bcm_shim_ap_spin_lock"
+    },
+    {
+      "index": 89409,
+      "text_offset": "0x2f9288",
+      "type": 28,
+      "before_symbol_index": 24907,
+      "before_symbol": "_raw_spin_unlock_irqrestore",
+      "after_symbol_index": 25215,
+      "after_symbol": "bcm_shim_ap_spin_unlock"
+    },
+    {
+      "index": 89417,
+      "text_offset": "0x2f92c8",
+      "type": 28,
+      "before_symbol_index": 24907,
+      "before_symbol": "_raw_spin_unlock_irqrestore",
+      "after_symbol_index": 25216,
+      "after_symbol": "bcm_shim_ap_spin_unlock"
+    },
+    {
+      "index": 89449,
+      "text_offset": "0x2f9438",
+      "type": 28,
+      "before_symbol_index": 24907,
+      "before_symbol": "_raw_spin_unlock_irqrestore",
+      "after_symbol_index": 25217,
+      "after_symbol": "bcm_shim_ap_spin_unlock"
+    },
+    {
+      "index": 89460,
+      "text_offset": "0x2f94b8",
+      "type": 28,
+      "before_symbol_index": 24907,
+      "before_symbol": "_raw_spin_unlock_irqrestore",
+      "after_symbol_index": 25218,
+      "after_symbol": "bcm_shim_ap_spin_unlock"
+    },
+    {
+      "index": 95174,
+      "text_offset": "0x31157c",
+      "type": 28,
+      "before_symbol_index": 24571,
+      "before_symbol": "_raw_spin_trylock_bh",
+      "after_symbol_index": 25199,
+      "after_symbol": "bcm_shim_ap_trylock_bh"
+    },
+    {
+      "index": 101174,
+      "text_offset": "0x340c00",
+      "type": 28,
+      "before_symbol_index": 18573,
+      "before_symbol": "wlc_mlo_init_mlo_down",
+      "after_symbol_index": 25148,
+      "after_symbol": "bcm_shim_open_trace_0"
+    },
+    {
+      "index": 101182,
+      "text_offset": "0x340cec",
+      "type": 28,
+      "before_symbol_index": 17327,
+      "before_symbol": "wlc_bmac_up_prep",
+      "after_symbol_index": 25151,
+      "after_symbol": "bcm_shim_open_trace_3"
+    },
+    {
+      "index": 101189,
+      "text_offset": "0x340d70",
+      "type": 28,
+      "before_symbol_index": 19406,
+      "before_symbol": "wl_init",
+      "after_symbol_index": 25152,
+      "after_symbol": "bcm_shim_open_trace_4"
+    },
+    {
+      "index": 101190,
+      "text_offset": "0x340d84",
+      "type": 28,
+      "before_symbol_index": 20485,
+      "before_symbol": "wlc_bmac_up_finish",
+      "after_symbol_index": 25153,
+      "after_symbol": "bcm_shim_open_trace_5"
+    },
+    {
+      "index": 101220,
+      "text_offset": "0x341474",
+      "type": 28,
+      "before_symbol_index": 18095,
+      "before_symbol": "wlc_led_init",
+      "after_symbol_index": 25149,
+      "after_symbol": "bcm_shim_open_trace_1"
+    },
+    {
+      "index": 101221,
+      "text_offset": "0x34147c",
+      "type": 28,
+      "before_symbol_index": 21338,
+      "before_symbol": "wlc_bmac_hw_up",
+      "after_symbol_index": 25150,
+      "after_symbol": "bcm_shim_open_trace_2"
+    },
+    {
+      "index": 106174,
+      "text_offset": "0x382d30",
+      "type": 28,
+      "before_symbol_index": 14614,
+      "before_symbol": "wlc_bsscfg_type_get",
+      "after_symbol_index": 25221,
+      "after_symbol": "bcm_shim_ap_reinit_382d30"
+    },
+    {
+      "index": 106175,
+      "text_offset": "0x382d60",
+      "type": 28,
+      "before_symbol_index": 23592,
+      "before_symbol": "wlc_bsscfg_reinit",
+      "after_symbol_index": 25222,
+      "after_symbol": "bcm_shim_ap_reinit_382d60"
+    },
+    {
+      "index": 106176,
+      "text_offset": "0x382d98",
+      "type": 28,
+      "before_symbol_index": 23429,
+      "before_symbol": "wlc_ap_upd",
+      "after_symbol_index": 25223,
+      "after_symbol": "bcm_shim_ap_reinit_382d98"
+    },
+    {
+      "index": 106177,
+      "text_offset": "0x382dac",
+      "type": 28,
+      "before_symbol_index": 23151,
+      "before_symbol": "wlc_radio_mpc_upd",
+      "after_symbol_index": 25224,
+      "after_symbol": "bcm_shim_ap_reinit_382dac"
+    },
+    {
+      "index": 106202,
+      "text_offset": "0x383b34",
+      "type": 28,
+      "before_symbol_index": 14614,
+      "before_symbol": "wlc_bsscfg_type_get",
+      "after_symbol_index": 25219,
+      "after_symbol": "bcm_shim_ap_reinit_383b34"
+    },
+    {
+      "index": 106203,
+      "text_offset": "0x383b58",
+      "type": 28,
+      "before_symbol_index": 23592,
+      "before_symbol": "wlc_bsscfg_reinit",
+      "after_symbol_index": 25220,
+      "after_symbol": "bcm_shim_ap_reinit_383b58"
+    },
+    {
+      "index": 109840,
+      "text_offset": "0x3b6514",
+      "type": 28,
+      "before_symbol_index": 24869,
+      "before_symbol": "si_clkctl_xtal",
+      "after_symbol_index": 25154,
+      "after_symbol": "bcm_shim_open_trace_6"
+    },
+    {
+      "index": 109841,
+      "text_offset": "0x3b6524",
+      "type": 28,
+      "before_symbol_index": 24569,
+      "before_symbol": "si_clkctl_init",
+      "after_symbol_index": 25155,
+      "after_symbol": "bcm_shim_open_trace_7"
+    },
+    {
+      "index": 109842,
+      "text_offset": "0x3b6584",
+      "type": 28,
+      "before_symbol_index": 24777,
+      "before_symbol": "si_gpiocontrol",
+      "after_symbol_index": 25156,
+      "after_symbol": "bcm_shim_open_trace_8"
+    },
+    {
+      "index": 109843,
+      "text_offset": "0x3b659c",
+      "type": 28,
+      "before_symbol_index": 24704,
+      "before_symbol": "si_gpioled",
+      "after_symbol_index": 25157,
+      "after_symbol": "bcm_shim_open_trace_9"
+    },
+    {
+      "index": 109844,
+      "text_offset": "0x3b65f4",
+      "type": 28,
+      "before_symbol_index": 25093,
+      "before_symbol": "si_gpioout",
+      "after_symbol_index": 25158,
+      "after_symbol": "bcm_shim_open_trace_10"
+    },
+    {
+      "index": 109845,
+      "text_offset": "0x3b6608",
+      "type": 28,
+      "before_symbol_index": 24673,
+      "before_symbol": "si_gpioouten",
+      "after_symbol_index": 25159,
+      "after_symbol": "bcm_shim_open_trace_11"
+    },
+    {
+      "index": 109846,
+      "text_offset": "0x3b6620",
+      "type": 28,
+      "before_symbol_index": 24990,
+      "before_symbol": "si_gpiopull",
+      "after_symbol_index": 25160,
+      "after_symbol": "bcm_shim_open_trace_12"
+    },
+    {
+      "index": 109847,
+      "text_offset": "0x3b6634",
+      "type": 28,
+      "before_symbol_index": 24990,
+      "before_symbol": "si_gpiopull",
+      "after_symbol_index": 25161,
+      "after_symbol": "bcm_shim_open_trace_13"
+    },
+    {
+      "index": 109848,
+      "text_offset": "0x3b6690",
+      "type": 28,
+      "before_symbol_index": 25127,
+      "before_symbol": "si_pmu_chipcontrol",
+      "after_symbol_index": 25162,
+      "after_symbol": "bcm_shim_open_trace_14"
+    },
+    {
+      "index": 109849,
+      "text_offset": "0x3b66b0",
+      "type": 28,
+      "before_symbol_index": 25127,
+      "before_symbol": "si_pmu_chipcontrol",
+      "after_symbol_index": 25163,
+      "after_symbol": "bcm_shim_open_trace_15"
+    },
+    {
+      "index": 109851,
+      "text_offset": "0x3b66f4",
+      "type": 28,
+      "before_symbol_index": 24777,
+      "before_symbol": "si_gpiocontrol",
+      "after_symbol_index": 25164,
+      "after_symbol": "bcm_shim_open_trace_16"
+    },
+    {
+      "index": 109852,
+      "text_offset": "0x3b6708",
+      "type": 28,
+      "before_symbol_index": 24673,
+      "before_symbol": "si_gpioouten",
+      "after_symbol_index": 25165,
+      "after_symbol": "bcm_shim_open_trace_17"
+    },
+    {
+      "index": 109853,
+      "text_offset": "0x3b671c",
+      "type": 28,
+      "before_symbol_index": 25093,
+      "before_symbol": "si_gpioout",
+      "after_symbol_index": 25166,
+      "after_symbol": "bcm_shim_open_trace_18"
+    },
+    {
+      "index": 109854,
+      "text_offset": "0x3b6760",
+      "type": 28,
+      "before_symbol_index": 24869,
+      "before_symbol": "si_clkctl_xtal",
+      "after_symbol_index": 25167,
+      "after_symbol": "bcm_shim_open_trace_19"
+    },
+    {
+      "index": 109856,
+      "text_offset": "0x3b67a8",
+      "type": 28,
+      "before_symbol_index": 24869,
+      "before_symbol": "si_clkctl_xtal",
+      "after_symbol_index": 25168,
+      "after_symbol": "bcm_shim_open_trace_20"
+    },
+    {
+      "index": 109857,
+      "text_offset": "0x3b67d8",
+      "type": 28,
+      "before_symbol_index": 25093,
+      "before_symbol": "si_gpioout",
+      "after_symbol_index": 25169,
+      "after_symbol": "bcm_shim_open_trace_21"
+    },
+    {
+      "index": 109858,
+      "text_offset": "0x3b67f0",
+      "type": 28,
+      "before_symbol_index": 24673,
+      "before_symbol": "si_gpioouten",
+      "after_symbol_index": 25170,
+      "after_symbol": "bcm_shim_open_trace_22"
+    },
+    {
+      "index": 109859,
+      "text_offset": "0x3b6868",
+      "type": 28,
+      "before_symbol_index": 24604,
+      "before_symbol": "si_btcgpiowar",
+      "after_symbol_index": 25171,
+      "after_symbol": "bcm_shim_open_trace_23"
+    },
+    {
+      "index": 109860,
+      "text_offset": "0x3b6884",
+      "type": 28,
+      "before_symbol_index": 24851,
+      "before_symbol": "si_pci_fixcfg",
+      "after_symbol_index": 25172,
+      "after_symbol": "bcm_shim_open_trace_24"
+    },
+    {
+      "index": 109861,
+      "text_offset": "0x3b689c",
+      "type": 28,
+      "before_symbol_index": 24679,
+      "before_symbol": "si_pmu_res_init",
+      "after_symbol_index": 25173,
+      "after_symbol": "bcm_shim_open_trace_25"
+    },
+    {
+      "index": 112087,
+      "text_offset": "0x3d2b18",
+      "type": 28,
+      "before_symbol_index": 20568,
+      "before_symbol": "wlc_scbfree",
+      "after_symbol_index": 25227,
+      "after_symbol": "bcm_shim_ap_reinit_3d2b18"
+    },
+    {
+      "index": 112088,
+      "text_offset": "0x3d2bc8",
+      "type": 28,
+      "before_symbol_index": 24114,
+      "before_symbol": "wlc_cubby_deinit",
+      "after_symbol_index": 25228,
+      "after_symbol": "bcm_shim_ap_reinit_3d2bc8"
+    },
+    {
+      "index": 112090,
+      "text_offset": "0x3d2dac",
+      "type": 28,
+      "before_symbol_index": 24114,
+      "before_symbol": "wlc_cubby_deinit",
+      "after_symbol_index": 25229,
+      "after_symbol": "bcm_shim_ap_reinit_3d2dac"
+    },
+    {
+      "index": 112098,
+      "text_offset": "0x3d30a0",
+      "type": 28,
+      "before_symbol_index": 13891,
+      "before_symbol": "wlc_cubby_init",
+      "after_symbol_index": 25230,
+      "after_symbol": "bcm_shim_ap_reinit_3d30a0"
+    },
+    {
+      "index": 112100,
+      "text_offset": "0x3d30e0",
+      "type": 28,
+      "before_symbol_index": 17255,
+      "before_symbol": "wlc_if_event",
+      "after_symbol_index": 25232,
+      "after_symbol": "bcm_shim_ap_reinit_3d30e0"
+    },
+    {
+      "index": 112101,
+      "text_offset": "0x3d3110",
+      "type": 28,
+      "before_symbol_index": 20665,
+      "before_symbol": "wlc_bss_mac_event",
+      "after_symbol_index": 25233,
+      "after_symbol": "bcm_shim_ap_reinit_3d3110"
+    },
+    {
+      "index": 112104,
+      "text_offset": "0x3d3160",
+      "type": 28,
+      "before_symbol_index": 13891,
+      "before_symbol": "wlc_cubby_init",
+      "after_symbol_index": 25231,
+      "after_symbol": "bcm_shim_ap_reinit_3d3160"
+    },
+    {
+      "index": 112108,
+      "text_offset": "0x3d324c",
+      "type": 28,
+      "before_symbol_index": 22573,
+      "before_symbol": "wlc_hwrsscbs_free",
+      "after_symbol_index": 25225,
+      "after_symbol": "bcm_shim_ap_reinit_3d324c"
+    },
+    {
+      "index": 112109,
+      "text_offset": "0x3d3254",
+      "type": 28,
+      "before_symbol_index": 19066,
+      "before_symbol": "wlc_proxdscbs_free",
+      "after_symbol_index": 25226,
+      "after_symbol": "bcm_shim_ap_reinit_3d3254"
+    },
+    {
+      "index": 112113,
+      "text_offset": "0x3d32d0",
+      "type": 28,
+      "before_symbol_index": 20770,
+      "before_symbol": "wlc_hwrsscbs_alloc",
+      "after_symbol_index": 25234,
+      "after_symbol": "bcm_shim_ap_reinit_3d32d0"
+    },
+    {
+      "index": 112114,
+      "text_offset": "0x3d32e0",
+      "type": 28,
+      "before_symbol_index": 17777,
+      "before_symbol": "wlc_proxdscbs_alloc",
+      "after_symbol_index": 25235,
+      "after_symbol": "bcm_shim_ap_reinit_3d32e0"
+    },
+    {
+      "index": 165272,
+      "text_offset": "0x63b294",
+      "type": 28,
+      "before_symbol_index": 13734,
+      "before_symbol": "wl_ioctl_entry_local",
+      "after_symbol_index": 25174,
+      "after_symbol": "bcm_shim_ap_ioctl_63b294"
+    },
+    {
+      "index": 165273,
+      "text_offset": "0x63b2cc",
+      "type": 28,
+      "before_symbol_index": 13734,
+      "before_symbol": "wl_ioctl_entry_local",
+      "after_symbol_index": 25175,
+      "after_symbol": "bcm_shim_ap_ioctl_63b2cc"
+    },
+    {
+      "index": 165277,
+      "text_offset": "0x63b380",
+      "type": 28,
+      "before_symbol_index": 13734,
+      "before_symbol": "wl_ioctl_entry_local",
+      "after_symbol_index": 25176,
+      "after_symbol": "bcm_shim_ap_ioctl_63b380"
+    },
+    {
+      "index": 165281,
+      "text_offset": "0x63b3fc",
+      "type": 28,
+      "before_symbol_index": 13734,
+      "before_symbol": "wl_ioctl_entry_local",
+      "after_symbol_index": 25177,
+      "after_symbol": "bcm_shim_ap_ioctl_63b3fc"
+    },
+    {
+      "index": 165284,
+      "text_offset": "0x63b4a4",
+      "type": 28,
+      "before_symbol_index": 13734,
+      "before_symbol": "wl_ioctl_entry_local",
+      "after_symbol_index": 25178,
+      "after_symbol": "bcm_shim_ap_ioctl_63b4a4"
+    },
+    {
+      "index": 165287,
+      "text_offset": "0x63b514",
+      "type": 28,
+      "before_symbol_index": 13734,
+      "before_symbol": "wl_ioctl_entry_local",
+      "after_symbol_index": 25179,
+      "after_symbol": "bcm_shim_ap_ioctl_63b514"
+    },
+    {
+      "index": 165290,
+      "text_offset": "0x63b5bc",
+      "type": 28,
+      "before_symbol_index": 13734,
+      "before_symbol": "wl_ioctl_entry_local",
+      "after_symbol_index": 25180,
+      "after_symbol": "bcm_shim_ap_ioctl_63b5bc"
+    },
+    {
+      "index": 165295,
+      "text_offset": "0x63b674",
+      "type": 28,
+      "before_symbol_index": 13734,
+      "before_symbol": "wl_ioctl_entry_local",
+      "after_symbol_index": 25181,
+      "after_symbol": "bcm_shim_ap_ioctl_63b674"
+    },
+    {
+      "index": 165320,
+      "text_offset": "0x63b8cc",
+      "type": 28,
+      "before_symbol_index": 13734,
+      "before_symbol": "wl_ioctl_entry_local",
+      "after_symbol_index": 25182,
+      "after_symbol": "bcm_shim_ap_ioctl_63b8cc"
+    },
+    {
+      "index": 165322,
+      "text_offset": "0x63b918",
+      "type": 28,
+      "before_symbol_index": 13734,
+      "before_symbol": "wl_ioctl_entry_local",
+      "after_symbol_index": 25183,
+      "after_symbol": "bcm_shim_ap_ioctl_63b918"
+    },
+    {
+      "index": 165324,
+      "text_offset": "0x63b968",
+      "type": 28,
+      "before_symbol_index": 13734,
+      "before_symbol": "wl_ioctl_entry_local",
+      "after_symbol_index": 25184,
+      "after_symbol": "bcm_shim_ap_ioctl_63b968"
+    },
+    {
+      "index": 165339,
+      "text_offset": "0x63ba98",
+      "type": 28,
+      "before_symbol_index": 13734,
+      "before_symbol": "wl_ioctl_entry_local",
+      "after_symbol_index": 25185,
+      "after_symbol": "bcm_shim_ap_ioctl_63ba98"
+    },
+    {
+      "index": 165356,
+      "text_offset": "0x63bc10",
+      "type": 28,
+      "before_symbol_index": 13734,
+      "before_symbol": "wl_ioctl_entry_local",
+      "after_symbol_index": 25186,
+      "after_symbol": "bcm_shim_ap_ioctl_63bc10"
+    },
+    {
+      "index": 165375,
+      "text_offset": "0x63bd68",
+      "type": 28,
+      "before_symbol_index": 13734,
+      "before_symbol": "wl_ioctl_entry_local",
+      "after_symbol_index": 25187,
+      "after_symbol": "bcm_shim_ap_ioctl_63bd68"
+    },
+    {
+      "index": 165395,
+      "text_offset": "0x63bec4",
+      "type": 28,
+      "before_symbol_index": 13734,
+      "before_symbol": "wl_ioctl_entry_local",
+      "after_symbol_index": 25188,
+      "after_symbol": "bcm_shim_ap_ioctl_63bec4"
+    },
+    {
+      "index": 165409,
+      "text_offset": "0x63bfe4",
+      "type": 28,
+      "before_symbol_index": 13734,
+      "before_symbol": "wl_ioctl_entry_local",
+      "after_symbol_index": 25189,
+      "after_symbol": "bcm_shim_ap_ioctl_63bfe4"
+    },
+    {
+      "index": 165423,
+      "text_offset": "0x63c0fc",
+      "type": 28,
+      "before_symbol_index": 13734,
+      "before_symbol": "wl_ioctl_entry_local",
+      "after_symbol_index": 25190,
+      "after_symbol": "bcm_shim_ap_ioctl_63c0fc"
+    },
+    {
+      "index": 165440,
+      "text_offset": "0x63c230",
+      "type": 28,
+      "before_symbol_index": 13734,
+      "before_symbol": "wl_ioctl_entry_local",
+      "after_symbol_index": 25191,
+      "after_symbol": "bcm_shim_ap_ioctl_63c230"
+    },
+    {
+      "index": 165452,
+      "text_offset": "0x63c2f0",
+      "type": 28,
+      "before_symbol_index": 13734,
+      "before_symbol": "wl_ioctl_entry_local",
+      "after_symbol_index": 25192,
+      "after_symbol": "bcm_shim_ap_ioctl_63c2f0"
+    },
+    {
+      "index": 165453,
+      "text_offset": "0x63c358",
+      "type": 28,
+      "before_symbol_index": 13734,
+      "before_symbol": "wl_ioctl_entry_local",
+      "after_symbol_index": 25193,
+      "after_symbol": "bcm_shim_ap_ioctl_63c358"
+    },
+    {
+      "index": 165455,
+      "text_offset": "0x63c3bc",
+      "type": 28,
+      "before_symbol_index": 13734,
+      "before_symbol": "wl_ioctl_entry_local",
+      "after_symbol_index": 25194,
+      "after_symbol": "bcm_shim_ap_ioctl_63c3bc"
+    },
+    {
+      "index": 165456,
+      "text_offset": "0x63c404",
+      "type": 28,
+      "before_symbol_index": 13734,
+      "before_symbol": "wl_ioctl_entry_local",
+      "after_symbol_index": 25195,
+      "after_symbol": "bcm_shim_ap_ioctl_63c404"
+    },
+    {
+      "index": 165457,
+      "text_offset": "0x63c45c",
+      "type": 28,
+      "before_symbol_index": 13734,
+      "before_symbol": "wl_ioctl_entry_local",
+      "after_symbol_index": 25196,
+      "after_symbol": "bcm_shim_ap_ioctl_63c45c"
+    },
+    {
+      "index": 165458,
+      "text_offset": "0x63c4a0",
+      "type": 28,
+      "before_symbol_index": 13734,
+      "before_symbol": "wl_ioctl_entry_local",
+      "after_symbol_index": 25197,
+      "after_symbol": "bcm_shim_ap_ioctl_63c4a0"
+    },
+    {
+      "index": 165462,
+      "text_offset": "0x63c518",
+      "type": 28,
+      "before_symbol_index": 13734,
+      "before_symbol": "wl_ioctl_entry_local",
+      "after_symbol_index": 25198,
+      "after_symbol": "bcm_shim_ap_ioctl_63c518"
+    }
+  ],
+  "added_call_relocations": [
+    {
+      "text_offset": "0x40daa0",
+      "symbol_index": 25236,
+      "symbol": "bcm_shim_ap_cubby_deinit",
+      "type": 28
+    },
+    {
+      "text_offset": "0x40d958",
+      "symbol_index": 25237,
+      "symbol": "bcm_shim_ap_cubby_init",
+      "type": 28
+    }
+  ],
+  "data_change": {
+    "offset": "0x3534",
+    "before": "eth%d",
+    "after": "wl%d"
+  },
+  "limitations": [
+    "Instruction substitutions and ABI semantics require independent audit.",
+    "ELF section contents can match while file placement differs; reference retains orphaned intermediate tables.",
+    "Prior baseline uses reference module header and vermagic as oracle.",
+    "No native template, loading or hardware validation."
+  ]
+}

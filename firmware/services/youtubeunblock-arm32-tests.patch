@@ -1,0 +1,10 @@
+--- a/test/quic.c
++++ b/test/quic.c
+@@ -114,5 +114,6 @@
+ {
+ 	uint8_t varlv[4];
+-	uint64_t mlen, var;
++	size_t mlen;
++	uint64_t var;
+ 
+ 	varlv[0] = 0x00;

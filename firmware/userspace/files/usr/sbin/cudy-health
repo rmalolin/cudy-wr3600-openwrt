@@ -1,0 +1,23 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+set -eu
+
+while :; do
+	# TAINT_DIE (bit 7) stays set after an Oops even when LAN still responds.
+	if kernel_taint=$(cat /proc/sys/kernel/tainted) &&
+		[ "$((kernel_taint & 128))" -eq 0 ] &&
+		grep -qx 'CUDY_MODEL=WR3600-V1.0' /etc/cudy-release &&
+		grep -Eq '^overlayfs:/overlay / overlay rw,[^ ]*upperdir=/overlay/cudy25/upper(,| )' /proc/mounts &&
+		overlay=$(cat /tmp/.cudy-overlay-dev) &&
+		printf '%s\n' "$overlay" | grep -Eq '^/dev/ubi0_[0-9]+$' &&
+		[ "$(cat "/sys/class/ubi/${overlay##*/}/name")" = cudy66_data ] &&
+		ubus -t 5 call system info >/dev/null &&
+		ubus -t 5 call network.interface.lan status | grep -q '"up": true' &&
+		[ -w /proc/cudy_boot_success ]; then
+		echo 1 > /proc/cudy_boot_success
+		read -r uptime idle < /proc/uptime
+		# The kernel expects an absolute uptime deadline, not a duration or zero.
+		echo $(( ${uptime%%.*} + 120 )) > /proc/bcm96764_wdt_kick_secs
+	fi
+	sleep 30
+done

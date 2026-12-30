@@ -1,0 +1,42 @@
+{
+  "version": "25.12.6",
+  "status": "unqualified-userspace-candidate",
+  "source_date_epoch": 1792273538,
+  "archives": [
+    {
+      "name": "openwrt",
+      "commit": "64900e756efa667774214f9c6b17c113222e01f7",
+      "url": "https://codeload.github.com/openwrt/openwrt/tar.gz/64900e756efa667774214f9c6b17c113222e01f7",
+      "filename": "openwrt-64900e756efa667774214f9c6b17c113222e01f7.tar.gz",
+      "sha256": "c80b17d67a75b3a647d82187329bfdbf83b237f895d45b2beae3aad8a73f813a",
+      "size_bytes": 11812930
+    },
+    {
+      "name": "packages",
+      "commit": "093d551675b1119a06ef224d419905e8d6b2af1a",
+      "url": "https://codeload.github.com/openwrt/packages/tar.gz/093d551675b1119a06ef224d419905e8d6b2af1a",
+      "filename": "packages-093d551675b1119a06ef224d419905e8d6b2af1a.tar.gz",
+      "sha256": "ee61318a1120f9b74b2a54ba707ad1036094028249747466c591baa024d485bd",
+      "size_bytes": 14259290
+    },
+    {
+      "name": "luci",
+      "commit": "75a306df84a020c57a631ef5b4c02ace56d93387",
+      "url": "https://codeload.github.com/openwrt/luci/tar.gz/75a306df84a020c57a631ef5b4c02ace56d93387",
+      "filename": "luci-75a306df84a020c57a631ef5b4c02ace56d93387.tar.gz",
+      "sha256": "9365b8ce335bdc5b41ac12155bbb85a4161b8835a992c4cda44ad73b4660e2d5",
+      "size_bytes": 15091630
+    }
+  ],
+  "config_sha256": "9ce1fa554ef14958a8c90e7f4d19e63111d2ad248c34ddb6d85e31e9b50726bd",
+  "cpu_override": "armsr/armv7 CPU_TYPE=cortex-a7, CPU_SUBTYPE empty, fpu feature removed, CONFIG_SOFT_FLOAT=y required after defconfig.",
+  "limitation": "Generic ARM source-build experiment only. Its generic kernel6.12/kmod package metadata must be replaced through fresh native APK composition before use with the Cudy kernel6.6; copying modules alone is insufficient. Private candidate31 has matching native package records and modules. Independent D/E userspaces and private Cudy rootfs assemblies match after clean rebuilds of affected packages. Cudy boot profiles, installer, cold boot and long Wi-Fi load remain unqualified; no public installable firmware.",
+  "source_date_epoch_source": "Pinned OpenWrt archive version.date",
+  "archive_build_adjustments": [
+    "Cortex-A7 soft-float CPU configuration",
+    "LuCI SRC/PO versions pinned to source commit and package epoch pinned after package.mk include",
+    "External src-link package origins made relative to the prepared workspace",
+    "APK staged file mtimes newer than SOURCE_DATE_EPOCH clamped without following symlinks"
+  ],
+  "reproducibility_inputs": "Both builds must use the same private APK signing key; public key mode0644 and private key mode0600. No private keys are distributed in this repository."
+}

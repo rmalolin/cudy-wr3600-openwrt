@@ -1,0 +1,246 @@
+{
+  "status": "experimental-not-qualified",
+  "kernel_release": "6.6.162-cudy-current",
+  "native_probe_sha256": "14c620aa668dae8cf44d736bff7478e488da5ca4b76c86ebd099cde903de15bb",
+  "native_probe_source_sha256": "b5bac0572ac5dd18f91e1f65353baebcba4d49b8a7dd00efd6dd6fc399a2c929",
+  "native_layout": {
+    "pf_no_setaffinity": 67108864,
+    "off_task_exit_state": 1168,
+    "off_task_thread_info": 0,
+    "off_task_stack": 512,
+    "size_module": 448,
+    "off_device_coherent_dma_mask": 376,
+    "off_skb_len": 84,
+    "off_skb_end": 156,
+    "task_size": 3204448256,
+    "off_device_dma_mask": 368,
+    "size_device": 480,
+    "off_task_cpus_mask": 1104,
+    "off_pci_bus_number": 108,
+    "off_pci_dev_dev": 120,
+    "size_task": 1920,
+    "off_resource_start": 0,
+    "off_skb_tail": 152,
+    "size_resource": 32,
+    "off_pci_dev_irq": 604,
+    "off_wiphy_registered": 752,
+    "off_module_exit": 392,
+    "off_task_pi_lock": 1668,
+    "size_wireless_dev": 888,
+    "off_skb_data": 164,
+    "off_task_alloc_lock": 1664,
+    "off_module_init": 204,
+    "off_thread_info_cpu": 8,
+    "off_task_flags": 520,
+    "off_task_policy": 1088,
+    "off_device_dma_ops": 364,
+    "off_resource_end": 4,
+    "size_skb": 176,
+    "size_wiphy": 896,
+    "off_task_comm": 1524,
+    "off_task_prio": 564,
+    "size_page": 32,
+    "off_skb_cb": 24,
+    "off_wiphy_n_vendor_commands": 792,
+    "off_wiphy_vendor_commands": 784,
+    "off_skb_data_len": 88,
+    "off_pci_dev_resource": 608,
+    "off_task_pid": 1248,
+    "size_pci_dev": 1224,
+    "off_skb_head": 160,
+    "pci_coherent_dma_mask": 496
+  },
+  "instruction_retargets": {
+    "wl": [
+      {
+        "text_offset": "0x77d8",
+        "before": "0xe5933400",
+        "after": "0xe5933440",
+        "native_field": "off_task_policy",
+        "field_addend": 0,
+        "encoding": "ldr12"
+      },
+      {
+        "text_offset": "0x7a2c",
+        "before": "0xe300563c",
+        "after": "0xe3005684",
+        "native_field": "off_task_pi_lock",
+        "field_addend": 0,
+        "encoding": "movw16"
+      },
+      {
+        "text_offset": "0x7a54",
+        "before": "0xe5923204",
+        "after": "0xe5923208",
+        "native_field": "off_task_flags",
+        "field_addend": 0,
+        "encoding": "ldr12"
+      },
+      {
+        "text_offset": "0x7a5c",
+        "before": "0xe5823204",
+        "after": "0xe5823208",
+        "native_field": "off_task_flags",
+        "field_addend": 0,
+        "encoding": "str12"
+      },
+      {
+        "text_offset": "0x30e518",
+        "before": "0xe300b63c",
+        "after": "0xe300b684",
+        "native_field": "off_task_pi_lock",
+        "field_addend": 0,
+        "encoding": "movw16"
+      },
+      {
+        "text_offset": "0x30e534",
+        "before": "0xe5923204",
+        "after": "0xe5923208",
+        "native_field": "off_task_flags",
+        "field_addend": 0,
+        "encoding": "ldr12"
+      },
+      {
+        "text_offset": "0x30e53c",
+        "before": "0xe5823204",
+        "after": "0xe5823208",
+        "native_field": "off_task_flags",
+        "field_addend": 0,
+        "encoding": "str12"
+      },
+      {
+        "text_offset": "0x30f1f0",
+        "before": "0xe5933254",
+        "after": "0xe593325c",
+        "native_field": "off_pci_dev_irq",
+        "field_addend": 0,
+        "encoding": "ldr12"
+      },
+      {
+        "text_offset": "0x30f324",
+        "before": "0xe5942254",
+        "after": "0xe594225c",
+        "native_field": "off_pci_dev_irq",
+        "field_addend": 0,
+        "encoding": "ldr12"
+      },
+      {
+        "text_offset": "0x30f3d8",
+        "before": "0xe5943254",
+        "after": "0xe594325c",
+        "native_field": "off_pci_dev_irq",
+        "field_addend": 0,
+        "encoding": "ldr12"
+      },
+      {
+        "text_offset": "0x30f4bc",
+        "before": "0xe5941254",
+        "after": "0xe594125c",
+        "native_field": "off_pci_dev_irq",
+        "field_addend": 0,
+        "encoding": "ldr12"
+      },
+      {
+        "text_offset": "0x30f378",
+        "before": "0xe5940298",
+        "after": "0xe59402a0",
+        "native_field": "off_pci_dev_resource",
+        "field_addend": 64,
+        "encoding": "ldr12"
+      },
+      {
+        "text_offset": "0x30f384",
+        "before": "0xe594329c",
+        "after": "0xe59432a4",
+        "native_field": "off_pci_dev_resource",
+        "field_addend": 68,
+        "encoding": "ldr12"
+      },
+      {
+        "text_offset": "0x30f3a4",
+        "before": "0xe59402d8",
+        "after": "0xe59402e0",
+        "native_field": "off_pci_dev_resource",
+        "field_addend": 128,
+        "encoding": "ldr12"
+      },
+      {
+        "text_offset": "0x30f3ac",
+        "before": "0xe59432dc",
+        "after": "0xe59432e4",
+        "native_field": "off_pci_dev_resource",
+        "field_addend": 132,
+        "encoding": "ldr12"
+      },
+      {
+        "text_offset": "0x30f3e4",
+        "before": "0xe5942258",
+        "after": "0xe5942260",
+        "native_field": "off_pci_dev_resource",
+        "field_addend": 0,
+        "encoding": "ldr12"
+      },
+      {
+        "text_offset": "0x30e29c",
+        "before": "0xe59ea2d8",
+        "after": "0xe59ea2e0",
+        "native_field": "off_pci_dev_resource",
+        "field_addend": 128,
+        "encoding": "ldr12"
+      },
+      {
+        "text_offset": "0x30a064",
+        "before": "0x95903004",
+        "after": "0x92803000",
+        "native_field": "off_task_thread_info",
+        "field_addend": 0,
+        "encoding": "add12"
+      },
+      {
+        "text_offset": "0x30a068",
+        "before": "0x95937010",
+        "after": "0x95937008",
+        "native_field": "off_thread_info_cpu",
+        "field_addend": 0,
+        "encoding": "ldr12"
+      }
+    ],
+    "hnd": [
+      {
+        "text_offset": "0x19ca8",
+        "before": "0xe59421e8",
+        "after": "0xe59421f0",
+        "native_field": "pci_coherent_dma_mask",
+        "field_addend": 0,
+        "encoding": "ldr12"
+      },
+      {
+        "text_offset": "0x19cac",
+        "before": "0xe59431ec",
+        "after": "0xe59431f4",
+        "native_field": "pci_coherent_dma_mask",
+        "field_addend": 4,
+        "encoding": "ldr12"
+      },
+      {
+        "text_offset": "0x257cc",
+        "before": "0xe5913258",
+        "after": "0xe5913260",
+        "native_field": "off_pci_dev_resource",
+        "field_addend": 0,
+        "encoding": "ldr12"
+      },
+      {
+        "text_offset": "0x2584c",
+        "before": "0xe5913258",
+        "after": "0xe5913260",
+        "native_field": "off_pci_dev_resource",
+        "field_addend": 0,
+        "encoding": "ldr12"
+      }
+    ],
+    "wlshared": []
+  },
+  "limitation": "Only re-audited historical direct field accesses; native/legacy callback semantics, DMA/cache coherency, regulatory behavior and hardware remain unqualified.",
+  "native_probe_source": "inputs/kernel-audit/current/abi_probe.c"
+}

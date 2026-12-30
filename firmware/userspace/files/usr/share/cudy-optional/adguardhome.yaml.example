@@ -1,0 +1,23 @@
+# Example only: create your own bcrypt password before enabling this config.
+http:
+  address: 192.168.1.1:3000
+users:
+  - name: admin
+    password: REPLACE_WITH_YOUR_BCRYPT_HASH
+dns:
+  bind_hosts: [127.0.0.10]
+  port: 53
+  upstream_dns: [9.9.9.9, 149.112.112.112]
+  bootstrap_dns: [9.9.9.9, 149.112.112.112]
+  cache_enabled: true
+  cache_size: 4194304
+filtering:
+  filtering_enabled: true
+  protection_enabled: true
+querylog:
+  enabled: false
+statistics:
+  enabled: false
+filters: []
+whitelist_filters: []
+schema_version: 34

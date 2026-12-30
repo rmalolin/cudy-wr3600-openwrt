@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: GPL-2.0
+obj-m += wlprobe66.o
+obj-m += vpcie66.o
+
+ccflags-y += -Wall
+
+ccflags-y += -I$(srctree)/drivers/bcma
+
+# Keep diagnostic __FILE__ strings independent of the build directory.
+ccflags-y += -ffile-prefix-map=$(src)=.

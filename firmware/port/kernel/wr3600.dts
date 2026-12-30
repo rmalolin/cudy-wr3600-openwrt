@@ -1,0 +1,3497 @@
+// Reconstructed from the pinned reference DTB using dtc 1.7.2 -s.
+// Reference DTB SHA-256: bbd335301eb8ffe4a6b9309138d7e2e43cedb2ce8da9524b333366dd5c7159b5
+// Flattened tree only: no original labels/includes or hardware qualification.
+/dts-v1/;
+
+/memreserve/	0x0000000000000000 0x0000000000108000;
+/ {
+	#address-cells = <0x02>;
+	#size-cells = <0x02>;
+	compatible = "brcm,bcm96764";
+	interrupt-parent = <0x01>;
+	model = "Broadcom BCM96764/R77";
+
+	0 {
+		compatible = "brcm,bcmbca-extsw";
+		extswsgmii_addr = <0x06>;
+		phandle = <0x0a>;
+		sw-type = "SF2_SW";
+		switch-reset = <0x35 0x18 0x01>;
+		unit = <0x01>;
+
+		ports {
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+
+			port_ext_gphy0 {
+				gmii-direct;
+				mac-type = "SF2MAC";
+				mtd-mac-address = <0x0e 0xde00>;
+				phy-handle = <0x36>;
+				phy-mode = "gmii";
+				reg = <0x00>;
+				status = "okay";
+			};
+
+			port_ext_gphy1 {
+				gmii-direct;
+				mac-type = "SF2MAC";
+				mtd-mac-address = <0x0e 0xde00>;
+				phy-handle = <0x37>;
+				phy-mode = "gmii";
+				reg = <0x01>;
+				status = "okay";
+			};
+
+			port_ext_gphy2 {
+				gmii-direct;
+				mac-type = "SF2MAC";
+				mtd-mac-address = <0x0e 0xde00>;
+				phy-handle = <0x38>;
+				phy-mode = "gmii";
+				reg = <0x02>;
+				status = "okay";
+			};
+
+			port_ext_gphy3 {
+				gmii-direct;
+				mac-type = "SF2MAC";
+				mtd-mac-address = <0x0e 0xde00>;
+				phy-handle = <0x39>;
+				phy-mode = "gmii";
+				reg = <0x03>;
+				status = "okay";
+			};
+
+			port_ext_imp {
+				gmii-direct;
+				mac-type = "SF2MAC";
+				management;
+				phy-mode = "gmii";
+				reg = <0x08>;
+				shrink-ipg;
+				status = "okay";
+			};
+		};
+	};
+
+	aliases {
+		hs_serial0 = "/periph/hs_serial0";
+		nand0 = "/periph/nand";
+		serial0 = "/periph/serial0";
+		serial1 = "/periph/serial1";
+		serial3 = "/periph/serial3";
+		spi1 = "/periph/spi";
+		spinand0 = "/periph/spi/spi-nand@0";
+		spinor0 = "/periph/spi/spi-nor@0";
+	};
+
+	brcm-legacy {
+		compatible = "brcm,brcm-legacy";
+	};
+
+	chosen {
+		bootargs = "coherent_pool=4M cpuidle_sysfs_switch pci=pcie_bus_safe isolcpus=3 console=ttyAMA0,115200 earlycon rootwait rng_core.default_quality=1024";
+		stdout-path = "serial0:115200n8";
+	};
+
+	clocks {
+		compatible = "simple-bus";
+		u-boot,dm-pre-reloc;
+
+		hsspi-pll {
+			#clock-cells = <0x00>;
+			clock-frequency = <0xbebc200>;
+			compatible = "fixed-clock";
+			phandle = <0x1c>;
+			u-boot,dm-pre-reloc;
+		};
+
+		periph-osc {
+			#clock-cells = <0x00>;
+			clock-frequency = <0xbebc200>;
+			compatible = "fixed-clock";
+			phandle = <0x1a>;
+			u-boot,dm-pre-reloc;
+		};
+
+		refclk50mhz {
+			#clock-cells = <0x00>;
+			clock-frequency = <0x2faf080>;
+			compatible = "fixed-clock";
+			phandle = <0x15>;
+		};
+	};
+
+	config {
+		reset_led = "oem:green:internet";
+		system_led = "oem:green:status";
+	};
+
+	cpus {
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+
+		cpu@0 {
+			compatible = "arm,cortex-a7";
+			cpu-release-addr = <0xff800568>;
+			device_type = "cpu";
+			next-level-cache = <0x02>;
+			phandle = <0x03>;
+			reg = <0x00>;
+			status = "okay";
+		};
+
+		cpu@1 {
+			compatible = "arm,cortex-a7";
+			cpu-release-addr = <0xff800568>;
+			device_type = "cpu";
+			enable-method = "psci";
+			next-level-cache = <0x02>;
+			phandle = <0x04>;
+			reg = <0x01>;
+			status = "okay";
+		};
+
+		cpu@2 {
+			compatible = "arm,cortex-a7";
+			cpu-release-addr = <0xff800568>;
+			device_type = "cpu";
+			enable-method = "psci";
+			next-level-cache = <0x02>;
+			phandle = <0x05>;
+			reg = <0x02>;
+			status = "okay";
+		};
+
+		cpu@3 {
+			compatible = "arm,cortex-a7";
+			cpu-release-addr = <0xff800568>;
+			device_type = "cpu";
+			enable-method = "psci";
+			next-level-cache = <0x02>;
+			phandle = <0x06>;
+			reg = <0x03>;
+			status = "okay";
+		};
+
+		l2-cache0 {
+			compatible = "cache";
+			phandle = <0x02>;
+		};
+	};
+
+	gpio-keys-polled {
+		compatible = "gpio-keys-polled";
+		poll-interval = <0x14>;
+
+		reset {
+			gpios = <0x35 0x27 0x01>;
+			label = "reset";
+			linux,code = <0x198>;
+		};
+
+		wps {
+			gpios = <0x35 0x0c 0x01>;
+			label = "wps";
+			linux,code = <0x211>;
+		};
+	};
+
+	interrupt-controller@81000000 {
+		#address-cells = <0x00>;
+		#interrupt-cells = <0x03>;
+		compatible = "arm,cortex-a7-gic";
+		interrupt-controller;
+		phandle = <0x01>;
+		reg = <0x00 0x81001000 0x00 0x1000 0x00 0x81002000 0x00 0x2000>;
+	};
+
+	legacy_leds {
+		compatible = "brcm,legacy-led";
+		wl0-led = <0x31>;
+		wl1-led = <0x32>;
+	};
+
+	memory@00000000 {
+		device_type = "memory";
+		reg = <0x00 0x00 0x00 0x8000000>;
+	};
+
+	memory_controller {
+		memcfg = <0x142f>;
+	};
+
+	periph {
+		#address-cells = <0x01>;
+		#size-cells = <0x01>;
+		compatible = "simple-bus";
+		ranges = <0x00 0x00 0xff800000 0x400000>;
+
+		bca_extintr0 {
+			compatible = "brcm,bca-extintr";
+			external_interrupts = <0x30 0x31 0x32 0x33 0x34 0x35 0x36 0x37>;
+			num_ext_intr = <0x08>;
+			reg = <0x04 0x48>;
+		};
+
+		bcm63xx-apm-pcm {
+			compatible = "brcm,bcm63xx-apm-pcm";
+			interrupts = <0x00 0x2a 0x04>;
+			reg = <0x60000 0x1c60>;
+		};
+
+		bcm63xx-i2s {
+			compatible = "brcm,bcm63xx-i2s";
+			pinctrl-0 = <0x22 0x23 0x24 0x25 0x26 0x27 0x22 0x28 0x29>;
+			pinctrl-names = "default";
+			reg = <0x00 0x2080 0x00 0x21>;
+		};
+
+		boot_state {
+			compatible = "brcm,bcmbca-bootstate-v2";
+			reg = <0x2628 0x04 0x5a01c 0x04>;
+			reg-names = "reset_reason", "reset_status";
+			u-boot,dm-pre-reloc;
+		};
+
+		dying_gasp {
+			compatible = "brcm,dgasp-periph";
+			dg-get-otp-hys = <0x01>;
+			dg-get-otp-trim = <0x01>;
+			interrupts = <0x00 0x1c 0x04>;
+			reg = <0x5a004 0x04 0x12000 0x04>;
+			reg-names = "dg-periph-reg", "uart-dr";
+			status = "okay";
+		};
+
+		ext_timers {
+			clock-names = "perclk";
+			clocks = <0x1a>;
+			compatible = "brcm,bcm-timers";
+			interrupts = <0x00 0x0b 0x04 0x00 0x0c 0x04 0x00 0x0d 0x04 0x00 0x0e 0x04>;
+			reg = <0x400 0x48>;
+		};
+
+		gpioc {
+			#gpio-cells = <0x02>;
+			compatible = "brcm,bca-gpio";
+			gpio-controller;
+			gpio-ranges = <0x14 0x00 0x00 0x62>;
+			ngpios = <0x62>;
+			phandle = <0x35>;
+			reg = <0x500 0x20 0x520 0x20>;
+			reg-names = "gpio-dir", "gpio-data";
+		};
+
+		hs_serial0 {
+			clocks = <0x1a>;
+			compatible = "brcm,bcm63xx-hs-uart";
+			interrupts = <0x00 0x22 0x04>;
+			reg = <0x10400 0x1e0>;
+			reg-names = "hs_uart_base";
+			status = "disabled";
+			u-boot,dm-pre-reloc;
+		};
+
+		i2c0 {
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			compatible = "brcm,bcm63000-i2c";
+			reg = <0x2100 0x60>;
+			status = "disabled";
+		};
+
+		i2c1 {
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			compatible = "brcm,bcm63000-i2c";
+			reg = <0x5a800 0x60>;
+			status = "disabled";
+		};
+
+		led_ctrl {
+			compatible = "brcm,bca-cleds-ctrl,v2";
+			nleds = <0x40>;
+			reg = <0x3000 0x04 0x3004 0x04 0x3008 0x04 0x300c 0x04 0x3010 0x04 0x3014 0x04 0x301c 0x04 0x3020 0x200 0x3444 0x04 0x3448 0x04 0x3460 0x20 0x3454 0x04 0x3018 0x04>;
+			reg-names = "glbl_ctrl", "hw_en", "ser_shift", "hw_polarity", "sw_set", "sw_polarity", "ch_activate", "ch_config", "sw_clear", "sw_status", "out_mux", "ser_polarity", "par_polarity";
+			status = "okay";
+
+			parallel-aggregate_activity {
+				bit = <0x0b>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				hardware_led;
+				pinctrl-names = "default";
+				status = "disabled";
+			};
+
+			parallel-aggregate_link {
+				bit = <0x0c>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				hardware_led;
+				pinctrl-names = "default";
+				status = "disabled";
+			};
+
+			parallel-port_0-led_0 {
+				bit = <0x00>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				hardware_led;
+				led = <0x00>;
+				pinctrl-names = "default";
+				port = <0x00>;
+				status = "disabled";
+			};
+
+			parallel-port_0-led_1 {
+				bit = <0x01>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				hardware_led;
+				led = <0x01>;
+				pinctrl-names = "default";
+				port = <0x00>;
+				status = "disabled";
+			};
+
+			parallel-port_0-led_2 {
+				bit = <0x02>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				hardware_led;
+				led = <0x02>;
+				pinctrl-names = "default";
+				port = <0x00>;
+				status = "disabled";
+			};
+
+			parallel-port_5-led_0 {
+				bit = <0x03>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				hardware_led;
+				led = <0x00>;
+				pinctrl-names = "default";
+				port = <0x05>;
+				status = "disabled";
+			};
+
+			parallel-port_5-led_1 {
+				bit = <0x04>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				hardware_led;
+				led = <0x01>;
+				pinctrl-names = "default";
+				port = <0x05>;
+				status = "disabled";
+			};
+
+			parallel-port_5-led_2 {
+				bit = <0x05>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				hardware_led;
+				led = <0x02>;
+				pinctrl-names = "default";
+				port = <0x05>;
+				status = "disabled";
+			};
+
+			parallel-port_5-led_3 {
+				bit = <0x06>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				hardware_led;
+				led = <0x03>;
+				pinctrl-names = "default";
+				port = <0x05>;
+				status = "disabled";
+			};
+
+			parallel-port_6-led_0 {
+				bit = <0x07>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				hardware_led;
+				led = <0x00>;
+				pinctrl-names = "default";
+				port = <0x06>;
+				status = "disabled";
+			};
+
+			parallel-port_6-led_1 {
+				bit = <0x08>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				hardware_led;
+				led = <0x01>;
+				pinctrl-names = "default";
+				port = <0x06>;
+				status = "disabled";
+			};
+
+			parallel-port_6-led_2 {
+				bit = <0x09>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				hardware_led;
+				led = <0x02>;
+				pinctrl-names = "default";
+				port = <0x06>;
+				status = "disabled";
+			};
+
+			parallel-port_6-led_3 {
+				bit = <0x0a>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				hardware_led;
+				led = <0x03>;
+				pinctrl-names = "default";
+				port = <0x06>;
+				status = "disabled";
+			};
+
+			serial-aggregate_activity {
+				bit = <0x0b>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				hardware_led;
+				status = "disabled";
+			};
+
+			serial-aggregate_link {
+				bit = <0x0c>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				hardware_led;
+				status = "disabled";
+			};
+
+			serial-port_0-led_0 {
+				bit = <0x00>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				hardware_led;
+				led = <0x00>;
+				port = <0x00>;
+				status = "disabled";
+			};
+
+			serial-port_0-led_1 {
+				bit = <0x01>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				hardware_led;
+				led = <0x01>;
+				port = <0x00>;
+				status = "disabled";
+			};
+
+			serial-port_0-led_2 {
+				bit = <0x02>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				hardware_led;
+				led = <0x02>;
+				port = <0x00>;
+				status = "disabled";
+			};
+
+			serial-port_5-led_0 {
+				bit = <0x03>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				hardware_led;
+				led = <0x00>;
+				port = <0x05>;
+				status = "disabled";
+			};
+
+			serial-port_5-led_1 {
+				bit = <0x04>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				hardware_led;
+				led = <0x01>;
+				port = <0x05>;
+				status = "disabled";
+			};
+
+			serial-port_5-led_2 {
+				bit = <0x05>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				hardware_led;
+				led = <0x02>;
+				port = <0x05>;
+				status = "disabled";
+			};
+
+			serial-port_5-led_3 {
+				bit = <0x06>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				hardware_led;
+				led = <0x03>;
+				port = <0x05>;
+				status = "disabled";
+			};
+
+			serial-port_6-led_0 {
+				bit = <0x07>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				hardware_led;
+				led = <0x00>;
+				port = <0x06>;
+				status = "disabled";
+			};
+
+			serial-port_6-led_1 {
+				bit = <0x08>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				hardware_led;
+				led = <0x01>;
+				port = <0x06>;
+				status = "disabled";
+			};
+
+			serial-port_6-led_2 {
+				bit = <0x09>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				hardware_led;
+				led = <0x02>;
+				port = <0x06>;
+				status = "disabled";
+			};
+
+			serial-port_6-led_3 {
+				bit = <0x0a>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				hardware_led;
+				led = <0x03>;
+				port = <0x06>;
+				status = "disabled";
+			};
+
+			serial_usb_0 {
+				bit = <0x0d>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				hardware_led;
+				led = <0x00>;
+				port = <0x00>;
+				status = "disabled";
+			};
+
+			sw_parallel_led_0 {
+				bit = <0x00>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				pinctrl-names = "default";
+				software_led;
+				status = "disabled";
+			};
+
+			sw_parallel_led_1 {
+				bit = <0x01>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				pinctrl-names = "default";
+				software_led;
+				status = "disabled";
+			};
+
+			sw_parallel_led_10 {
+				bit = <0x0a>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				pinctrl-names = "default";
+				software_led;
+				status = "disabled";
+			};
+
+			sw_parallel_led_11 {
+				bit = <0x0b>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				pinctrl-names = "default";
+				software_led;
+				status = "disabled";
+			};
+
+			sw_parallel_led_12 {
+				bit = <0x0c>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				pinctrl-names = "default";
+				software_led;
+				status = "disabled";
+			};
+
+			sw_parallel_led_13 {
+				bit = <0x0d>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				pinctrl-names = "default";
+				software_led;
+				status = "disabled";
+			};
+
+			sw_parallel_led_14 {
+				bit = <0x0e>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				pinctrl-names = "default";
+				software_led;
+				status = "disabled";
+			};
+
+			sw_parallel_led_15 {
+				bit = <0x0f>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				pinctrl-names = "default";
+				software_led;
+				status = "disabled";
+			};
+
+			sw_parallel_led_16 {
+				bit = <0x10>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				pinctrl-names = "default";
+				software_led;
+				status = "disabled";
+			};
+
+			sw_parallel_led_17 {
+				bit = <0x11>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				pinctrl-names = "default";
+				software_led;
+				status = "disabled";
+			};
+
+			sw_parallel_led_18 {
+				bit = <0x12>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				pinctrl-names = "default";
+				software_led;
+				status = "disabled";
+			};
+
+			sw_parallel_led_19 {
+				bit = <0x13>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				pinctrl-names = "default";
+				software_led;
+				status = "disabled";
+			};
+
+			sw_parallel_led_2 {
+				bit = <0x02>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				pinctrl-names = "default";
+				software_led;
+				status = "disabled";
+			};
+
+			sw_parallel_led_20 {
+				bit = <0x14>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				pinctrl-names = "default";
+				software_led;
+				status = "disabled";
+			};
+
+			sw_parallel_led_21 {
+				bit = <0x15>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				pinctrl-names = "default";
+				software_led;
+				status = "disabled";
+			};
+
+			sw_parallel_led_22 {
+				bit = <0x16>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				pinctrl-names = "default";
+				software_led;
+				status = "disabled";
+			};
+
+			sw_parallel_led_23 {
+				bit = <0x17>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				pinctrl-names = "default";
+				software_led;
+				status = "disabled";
+			};
+
+			sw_parallel_led_24 {
+				bit = <0x18>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				pinctrl-names = "default";
+				software_led;
+				status = "disabled";
+			};
+
+			sw_parallel_led_25 {
+				bit = <0x19>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				pinctrl-names = "default";
+				software_led;
+				status = "disabled";
+			};
+
+			sw_parallel_led_26 {
+				bit = <0x1a>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				pinctrl-names = "default";
+				software_led;
+				status = "disabled";
+			};
+
+			sw_parallel_led_27 {
+				bit = <0x1b>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				pinctrl-names = "default";
+				software_led;
+				status = "disabled";
+			};
+
+			sw_parallel_led_28 {
+				bit = <0x1c>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				pinctrl-names = "default";
+				software_led;
+				status = "disabled";
+			};
+
+			sw_parallel_led_29 {
+				bit = <0x1d>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				pinctrl-names = "default";
+				software_led;
+				status = "disabled";
+			};
+
+			sw_parallel_led_3 {
+				bit = <0x03>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				pinctrl-names = "default";
+				software_led;
+				status = "disabled";
+			};
+
+			sw_parallel_led_30 {
+				bit = <0x1e>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				pinctrl-names = "default";
+				software_led;
+				status = "disabled";
+			};
+
+			sw_parallel_led_31 {
+				bit = <0x1f>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				pinctrl-names = "default";
+				software_led;
+				status = "disabled";
+			};
+
+			sw_parallel_led_4 {
+				active_low;
+				bit = <0x04>;
+				brightness = <0xff>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				flash_rate = <0x00>;
+				label = "oem:green:internet";
+				pinctrl-0 = <0x2b>;
+				pinctrl-names = "default";
+				software_led;
+				status = "okay";
+			};
+
+			sw_parallel_led_5 {
+				active_low;
+				bit = <0x05>;
+				brightness = <0xff>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				flash_rate = <0x00>;
+				label = "oem:green:wifi5g";
+				phandle = <0x32>;
+				pinctrl-0 = <0x2c>;
+				pinctrl-names = "default";
+				software_led;
+				status = "okay";
+			};
+
+			sw_parallel_led_6 {
+				active_low;
+				bit = <0x06>;
+				brightness = <0xff>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				flash_rate = <0x00>;
+				label = "oem:green:wifi";
+				phandle = <0x31>;
+				pinctrl-0 = <0x2d>;
+				pinctrl-names = "default";
+				software_led;
+				status = "okay";
+			};
+
+			sw_parallel_led_7 {
+				active_low;
+				bit = <0x07>;
+				brightness = <0xff>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				flash_rate = <0x00>;
+				label = "oem:green:lan";
+				pinctrl-0 = <0x2e>;
+				pinctrl-names = "default";
+				software_led;
+				status = "okay";
+			};
+
+			sw_parallel_led_8 {
+				active_low;
+				bit = <0x08>;
+				brightness = <0xff>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				flash_rate = <0x00>;
+				label = "oem:green:wan";
+				pinctrl-0 = <0x2f>;
+				pinctrl-names = "default";
+				software_led;
+				status = "okay";
+			};
+
+			sw_parallel_led_9 {
+				active_low;
+				bit = <0x09>;
+				brightness = <0xff>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				flash_rate = <0x00>;
+				label = "oem:green:status";
+				pinctrl-0 = <0x30>;
+				pinctrl-names = "default";
+				software_led;
+				status = "okay";
+			};
+
+			sw_serial_led_0 {
+				bit = <0x00>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				software_led;
+				status = "disabled";
+			};
+
+			sw_serial_led_1 {
+				bit = <0x01>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				software_led;
+				status = "disabled";
+			};
+
+			sw_serial_led_10 {
+				bit = <0x0a>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				software_led;
+				status = "disabled";
+			};
+
+			sw_serial_led_11 {
+				bit = <0x0b>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				software_led;
+				status = "disabled";
+			};
+
+			sw_serial_led_12 {
+				bit = <0x0c>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				software_led;
+				status = "disabled";
+			};
+
+			sw_serial_led_13 {
+				bit = <0x0d>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				software_led;
+				status = "disabled";
+			};
+
+			sw_serial_led_14 {
+				bit = <0x0e>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				software_led;
+				status = "disabled";
+			};
+
+			sw_serial_led_15 {
+				bit = <0x0f>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				software_led;
+				status = "disabled";
+			};
+
+			sw_serial_led_16 {
+				bit = <0x10>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				software_led;
+				status = "disabled";
+			};
+
+			sw_serial_led_17 {
+				bit = <0x11>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				software_led;
+				status = "disabled";
+			};
+
+			sw_serial_led_18 {
+				bit = <0x12>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				software_led;
+				status = "disabled";
+			};
+
+			sw_serial_led_19 {
+				bit = <0x13>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				software_led;
+				status = "disabled";
+			};
+
+			sw_serial_led_2 {
+				bit = <0x02>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				software_led;
+				status = "disabled";
+			};
+
+			sw_serial_led_20 {
+				bit = <0x14>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				software_led;
+				status = "disabled";
+			};
+
+			sw_serial_led_21 {
+				bit = <0x15>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				software_led;
+				status = "disabled";
+			};
+
+			sw_serial_led_22 {
+				bit = <0x16>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				software_led;
+				status = "disabled";
+			};
+
+			sw_serial_led_23 {
+				bit = <0x17>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				software_led;
+				status = "disabled";
+			};
+
+			sw_serial_led_24 {
+				bit = <0x18>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				software_led;
+				status = "disabled";
+			};
+
+			sw_serial_led_25 {
+				bit = <0x19>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				software_led;
+				status = "disabled";
+			};
+
+			sw_serial_led_26 {
+				bit = <0x1a>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				software_led;
+				status = "disabled";
+			};
+
+			sw_serial_led_27 {
+				bit = <0x1b>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				software_led;
+				status = "disabled";
+			};
+
+			sw_serial_led_28 {
+				bit = <0x1c>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				software_led;
+				status = "disabled";
+			};
+
+			sw_serial_led_29 {
+				bit = <0x1d>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				software_led;
+				status = "disabled";
+			};
+
+			sw_serial_led_3 {
+				bit = <0x03>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				software_led;
+				status = "disabled";
+			};
+
+			sw_serial_led_30 {
+				bit = <0x1e>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				software_led;
+				status = "disabled";
+			};
+
+			sw_serial_led_31 {
+				bit = <0x1f>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				software_led;
+				status = "disabled";
+			};
+
+			sw_serial_led_4 {
+				bit = <0x04>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				software_led;
+				status = "disabled";
+			};
+
+			sw_serial_led_5 {
+				bit = <0x05>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				software_led;
+				status = "disabled";
+			};
+
+			sw_serial_led_6 {
+				bit = <0x06>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				software_led;
+				status = "disabled";
+			};
+
+			sw_serial_led_7 {
+				bit = <0x07>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				software_led;
+				status = "disabled";
+			};
+
+			sw_serial_led_8 {
+				bit = <0x08>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				software_led;
+				status = "disabled";
+			};
+
+			sw_serial_led_9 {
+				bit = <0x09>;
+				compatible = "brcm,serial-cled";
+				crossbar;
+				software_led;
+				status = "disabled";
+			};
+
+			usb-led-0 {
+				bit = <0x0d>;
+				compatible = "brcm,parallel-cled";
+				crossbar;
+				hardware_led;
+				led = <0x00>;
+				pinctrl-names = "default";
+				port = <0x00>;
+				status = "disabled";
+			};
+		};
+
+		nand {
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			compatible = "brcm,nand-bcm63xx", "brcm,nand-bcmbca", "brcm,brcmnand-v7.1";
+			parameter-page-big-endian = <0x00>;
+			pinctrl-0 = <0x11 0x12>;
+			pinctrl-names = "default";
+			reg = <0x1800 0x400 0x2000 0x10 0x1c00 0x200>;
+			reg-names = "nand", "nand-int-base", "nand-cache";
+			status = "okay";
+			timing_1 = <0x320000>;
+			timing_2 = <0x04>;
+			write-protect = <0x00>;
+
+			nandcs@0 {
+				compatible = "brcm,nandcs";
+				nand-on-flash-bbt;
+				reg = <0x00>;
+			};
+		};
+
+		otp {
+			compatible = "brcm,otp";
+			reg = <0x2800 0x64>;
+		};
+
+		pinctrl {
+			compatible = "brcm,bcmbca-pinctrl";
+			gpio-mux = <0x04>;
+			phandle = <0x14>;
+			pinctrl-nfuncs = <0x0c>;
+			pinctrl-npins = <0x62>;
+			reg = <0x554 0x0c>;
+
+			pincontroller-functions {
+
+				a_eth_mdc_pinmux {
+					function = <0x01>;
+					phandle = <0x0b>;
+					pins = <0x3e>;
+				};
+
+				a_eth_mdio_pinmux {
+					function = <0x01>;
+					phandle = <0x0c>;
+					pins = <0x3f>;
+				};
+
+				a_i2c_2_scl_pinmux {
+					function = <0x03>;
+					pins = <0x08>;
+				};
+
+				a_i2c_2_sda_pinmux {
+					function = <0x03>;
+					pins = <0x09>;
+				};
+
+				a_i2c_scl_pinmux {
+					function = <0x03>;
+					pins = <0x24>;
+				};
+
+				a_i2c_sda_pinmux {
+					function = <0x03>;
+					pins = <0x25>;
+				};
+
+				a_i2s_rx_lrck_pinmux {
+					function = <0x03>;
+					phandle = <0x29>;
+					pins = <0x1c>;
+				};
+
+				a_i2s_rx_mclk_pinmux {
+					function = <0x03>;
+					phandle = <0x28>;
+					pins = <0x1b>;
+				};
+
+				a_i2s_rx_sclk_pinmux {
+					function = <0x03>;
+					phandle = <0x23>;
+					pins = <0x1f>;
+				};
+
+				a_i2s_sdata_in_pinmux {
+					function = <0x03>;
+					phandle = <0x27>;
+					pins = <0x0c>;
+				};
+
+				a_i2s_sdata_out_pinmux {
+					function = <0x03>;
+					phandle = <0x22>;
+					pins = <0x12>;
+				};
+
+				a_i2s_tx_lrck_pinmux {
+					function = <0x03>;
+					phandle = <0x24>;
+					pins = <0x26>;
+				};
+
+				a_i2s_tx_mclk_pinmux {
+					function = <0x03>;
+					phandle = <0x26>;
+					pins = <0x0a>;
+				};
+
+				a_i2s_tx_sclk_pinmux {
+					function = <0x03>;
+					phandle = <0x25>;
+					pins = <0x27>;
+				};
+
+				a_pcm_clk_pinmux {
+					function = <0x03>;
+					phandle = <0x1e>;
+					pins = <0x00>;
+				};
+
+				a_pcm_fs_pinmux {
+					function = <0x03>;
+					phandle = <0x1f>;
+					pins = <0x14>;
+				};
+
+				a_pcm_sdin_pinmux {
+					function = <0x03>;
+					phandle = <0x20>;
+					pins = <0x22>;
+				};
+
+				a_pcm_sdout_pinmux {
+					function = <0x03>;
+					phandle = <0x21>;
+					pins = <0x23>;
+				};
+
+				a_per_led_00_pinmux {
+					crossbar-output = <0x00>;
+					function = <0x05>;
+					pins = <0x00>;
+				};
+
+				a_per_led_01_pinmux {
+					crossbar-output = <0x01>;
+					function = <0x05>;
+					pins = <0x01>;
+				};
+
+				a_per_led_02_pinmux {
+					crossbar-output = <0x02>;
+					function = <0x05>;
+					pins = <0x02>;
+				};
+
+				a_per_led_03_pinmux {
+					crossbar-output = <0x03>;
+					function = <0x05>;
+					pins = <0x03>;
+				};
+
+				a_per_led_04_pinmux {
+					crossbar-output = <0x04>;
+					function = <0x05>;
+					pins = <0x04>;
+				};
+
+				a_per_led_05_pinmux {
+					crossbar-output = <0x05>;
+					function = <0x05>;
+					pins = <0x05>;
+				};
+
+				a_per_led_06_pinmux {
+					crossbar-output = <0x06>;
+					function = <0x05>;
+					pins = <0x06>;
+				};
+
+				a_per_led_07_pinmux {
+					crossbar-output = <0x07>;
+					function = <0x05>;
+					pins = <0x07>;
+				};
+
+				a_per_led_08_pinmux {
+					crossbar-output = <0x08>;
+					function = <0x05>;
+					pins = <0x08>;
+				};
+
+				a_per_led_09_pinmux {
+					crossbar-output = <0x09>;
+					function = <0x05>;
+					pins = <0x09>;
+				};
+
+				a_per_led_10_pinmux {
+					crossbar-output = <0x0a>;
+					function = <0x05>;
+					phandle = <0x2c>;
+					pins = <0x0a>;
+				};
+
+				a_per_led_11_pinmux {
+					crossbar-output = <0x0b>;
+					function = <0x05>;
+					pins = <0x0b>;
+				};
+
+				a_per_led_12_pinmux {
+					crossbar-output = <0x0c>;
+					function = <0x05>;
+					pins = <0x0c>;
+				};
+
+				a_per_led_13_pinmux {
+					crossbar-output = <0x0d>;
+					function = <0x05>;
+					pins = <0x0d>;
+				};
+
+				a_per_led_14_pinmux {
+					crossbar-output = <0x0e>;
+					function = <0x05>;
+					pins = <0x0e>;
+				};
+
+				a_per_led_15_pinmux {
+					crossbar-output = <0x0f>;
+					function = <0x05>;
+					pins = <0x0f>;
+				};
+
+				a_per_led_16_pinmux {
+					crossbar-output = <0x10>;
+					function = <0x05>;
+					pins = <0x10>;
+				};
+
+				a_per_led_17_pinmux {
+					crossbar-output = <0x11>;
+					function = <0x05>;
+					pins = <0x11>;
+				};
+
+				a_per_led_18_pinmux {
+					crossbar-output = <0x12>;
+					function = <0x05>;
+					pins = <0x12>;
+				};
+
+				a_per_led_19_pinmux {
+					crossbar-output = <0x13>;
+					function = <0x05>;
+					pins = <0x13>;
+				};
+
+				a_per_led_20_pinmux {
+					crossbar-output = <0x14>;
+					function = <0x05>;
+					pins = <0x14>;
+				};
+
+				a_per_led_21_pinmux {
+					crossbar-output = <0x15>;
+					function = <0x05>;
+					pins = <0x15>;
+				};
+
+				a_per_led_22_pinmux {
+					crossbar-output = <0x16>;
+					function = <0x05>;
+					phandle = <0x2f>;
+					pins = <0x16>;
+				};
+
+				a_per_led_23_pinmux {
+					crossbar-output = <0x17>;
+					function = <0x05>;
+					phandle = <0x30>;
+					pins = <0x17>;
+				};
+
+				a_per_led_24_pinmux {
+					crossbar-output = <0x18>;
+					function = <0x05>;
+					pins = <0x18>;
+				};
+
+				a_per_led_25_pinmux {
+					crossbar-output = <0x19>;
+					function = <0x05>;
+					pins = <0x19>;
+				};
+
+				a_per_led_26_pinmux {
+					crossbar-output = <0x1a>;
+					function = <0x05>;
+					pins = <0x1a>;
+				};
+
+				a_per_led_27_pinmux {
+					crossbar-output = <0x1b>;
+					function = <0x05>;
+					pins = <0x1b>;
+				};
+
+				a_per_led_28_pinmux {
+					crossbar-output = <0x1c>;
+					function = <0x05>;
+					phandle = <0x2e>;
+					pins = <0x1c>;
+				};
+
+				a_per_led_29_pinmux {
+					crossbar-output = <0x1d>;
+					function = <0x05>;
+					pins = <0x1d>;
+				};
+
+				a_per_led_30_pinmux {
+					crossbar-output = <0x1e>;
+					function = <0x05>;
+					pins = <0x1e>;
+				};
+
+				a_per_led_31_pinmux {
+					crossbar-output = <0x1f>;
+					function = <0x05>;
+					pins = <0x1f>;
+				};
+
+				a_ser_led_clk_pinmux {
+					function = <0x03>;
+					pins = <0x15>;
+				};
+
+				a_ser_led_data_pinmux {
+					function = <0x03>;
+					pins = <0x01>;
+				};
+
+				a_ser_led_mask_pinmux {
+					function = <0x03>;
+					pins = <0x13>;
+				};
+
+				a_slan0_sd_rx_los_pinmux {
+					function = <0x03>;
+					pins = <0x04>;
+				};
+
+				a_slan1_sd_rx_los_pinmux {
+					function = <0x03>;
+					pins = <0x03>;
+				};
+
+				a_spim_ss1_b_pinmux {
+					function = <0x02>;
+					pins = <0x0f>;
+				};
+
+				a_uart1_sin_pinmux {
+					function = <0x03>;
+					phandle = <0x18>;
+					pins = <0x20>;
+				};
+
+				a_uart1_sout_pinmux {
+					function = <0x03>;
+					phandle = <0x19>;
+					pins = <0x02>;
+				};
+
+				a_uart2_cts_pinmux {
+					function = <0x03>;
+					pins = <0x0e>;
+				};
+
+				a_uart2_rts_pinmux {
+					function = <0x03>;
+					pins = <0x1a>;
+				};
+
+				a_uart2_sin_pinmux {
+					function = <0x03>;
+					pins = <0x0b>;
+				};
+
+				a_uart2_sout_pinmux {
+					function = <0x03>;
+					pins = <0x0d>;
+				};
+
+				a_vreg_sync_pinmux {
+					function = <0x01>;
+					phandle = <0x34>;
+					pins = <0x2c>;
+				};
+
+				b_i2c_2_scl_pinmux {
+					function = <0x01>;
+					pins = <0x0f>;
+				};
+
+				b_i2c_2_sda_pinmux {
+					function = <0x01>;
+					pins = <0x18>;
+				};
+
+				b_i2c_scl_pinmux {
+					function = <0x02>;
+					pins = <0x06>;
+				};
+
+				b_i2c_sda_pinmux {
+					function = <0x02>;
+					pins = <0x07>;
+				};
+
+				b_per_led_00_pinmux {
+					crossbar-output = <0x00>;
+					function = <0x05>;
+					pins = <0x21>;
+				};
+
+				b_per_led_01_pinmux {
+					crossbar-output = <0x01>;
+					function = <0x05>;
+					pins = <0x22>;
+				};
+
+				b_per_led_02_pinmux {
+					crossbar-output = <0x02>;
+					function = <0x05>;
+					pins = <0x23>;
+				};
+
+				b_per_led_03_pinmux {
+					crossbar-output = <0x03>;
+					function = <0x05>;
+					phandle = <0x2b>;
+					pins = <0x24>;
+				};
+
+				b_per_led_04_pinmux {
+					crossbar-output = <0x04>;
+					function = <0x05>;
+					pins = <0x25>;
+				};
+
+				b_per_led_05_pinmux {
+					crossbar-output = <0x05>;
+					function = <0x05>;
+					phandle = <0x2d>;
+					pins = <0x26>;
+				};
+
+				b_per_led_06_pinmux {
+					crossbar-output = <0x06>;
+					function = <0x05>;
+					pins = <0x27>;
+				};
+
+				b_per_led_07_pinmux {
+					crossbar-output = <0x07>;
+					function = <0x05>;
+					pins = <0x28>;
+				};
+
+				b_per_led_08_pinmux {
+					crossbar-output = <0x08>;
+					function = <0x05>;
+					pins = <0x29>;
+				};
+
+				b_per_led_09_pinmux {
+					crossbar-output = <0x09>;
+					function = <0x05>;
+					pins = <0x2a>;
+				};
+
+				b_per_led_10_pinmux {
+					crossbar-output = <0x0a>;
+					function = <0x05>;
+					pins = <0x2b>;
+				};
+
+				b_per_led_11_pinmux {
+					crossbar-output = <0x0b>;
+					function = <0x05>;
+					pins = <0x2c>;
+				};
+
+				b_per_led_12_pinmux {
+					crossbar-output = <0x0c>;
+					function = <0x05>;
+					pins = <0x2d>;
+				};
+
+				b_per_led_13_pinmux {
+					crossbar-output = <0x0d>;
+					function = <0x05>;
+					pins = <0x2e>;
+				};
+
+				b_per_led_14_pinmux {
+					crossbar-output = <0x0e>;
+					function = <0x05>;
+					pins = <0x2f>;
+				};
+
+				b_per_led_15_pinmux {
+					crossbar-output = <0x0f>;
+					function = <0x05>;
+					pins = <0x30>;
+				};
+
+				b_per_led_16_pinmux {
+					crossbar-output = <0x10>;
+					function = <0x05>;
+					pins = <0x31>;
+				};
+
+				b_per_led_17_pinmux {
+					crossbar-output = <0x11>;
+					function = <0x05>;
+					pins = <0x32>;
+				};
+
+				b_per_led_18_pinmux {
+					crossbar-output = <0x12>;
+					function = <0x05>;
+					pins = <0x33>;
+				};
+
+				b_per_led_19_pinmux {
+					crossbar-output = <0x13>;
+					function = <0x05>;
+					pins = <0x34>;
+				};
+
+				b_per_led_20_pinmux {
+					crossbar-output = <0x14>;
+					function = <0x05>;
+					pins = <0x35>;
+				};
+
+				b_per_led_21_pinmux {
+					crossbar-output = <0x15>;
+					function = <0x05>;
+					pins = <0x36>;
+				};
+
+				b_per_led_22_pinmux {
+					crossbar-output = <0x16>;
+					function = <0x05>;
+					pins = <0x37>;
+				};
+
+				b_per_led_23_pinmux {
+					crossbar-output = <0x17>;
+					function = <0x05>;
+					pins = <0x38>;
+				};
+
+				b_per_led_24_pinmux {
+					crossbar-output = <0x18>;
+					function = <0x05>;
+					pins = <0x39>;
+				};
+
+				b_per_led_25_pinmux {
+					crossbar-output = <0x19>;
+					function = <0x05>;
+					pins = <0x3a>;
+				};
+
+				b_per_led_26_pinmux {
+					crossbar-output = <0x1a>;
+					function = <0x05>;
+					pins = <0x3c>;
+				};
+
+				b_per_led_27_pinmux {
+					crossbar-output = <0x1b>;
+					function = <0x05>;
+					pins = <0x3d>;
+				};
+
+				b_per_led_28_pinmux {
+					crossbar-output = <0x1c>;
+					function = <0x05>;
+					pins = <0x3e>;
+				};
+
+				b_per_led_29_pinmux {
+					crossbar-output = <0x1d>;
+					function = <0x05>;
+					pins = <0x3f>;
+				};
+
+				b_per_led_30_pinmux {
+					crossbar-output = <0x1e>;
+					function = <0x05>;
+					pins = <0x45>;
+				};
+
+				b_per_led_31_pinmux {
+					crossbar-output = <0x1f>;
+					function = <0x05>;
+					pins = <0x46>;
+				};
+
+				b_ser_led_clk_pinmux {
+					function = <0x01>;
+					pins = <0x11>;
+				};
+
+				b_ser_led_data_pinmux {
+					function = <0x01>;
+					pins = <0x05>;
+				};
+
+				b_ser_led_mask_pinmux {
+					function = <0x01>;
+					pins = <0x10>;
+				};
+
+				b_slan0_sd_rx_los_pinmux {
+					function = <0x03>;
+					pins = <0x42>;
+				};
+
+				b_slan1_sd_rx_los_pinmux {
+					function = <0x03>;
+					pins = <0x21>;
+				};
+
+				b_spim_ss2_b_pinmux {
+					function = <0x02>;
+					pins = <0x14>;
+				};
+
+				b_spim_ss3_b_pinmux {
+					function = <0x02>;
+					pins = <0x00>;
+				};
+
+				b_spim_ss4_b_pinmux {
+					function = <0x02>;
+					pins = <0x23>;
+				};
+
+				b_spim_ss5_b_pinmux {
+					function = <0x02>;
+					pins = <0x22>;
+				};
+
+				b_vreg_sync_pinmux {
+					function = <0x01>;
+					phandle = <0x33>;
+					pins = <0x21>;
+				};
+
+				b_wifi0_tx_active_pinmux {
+					function = <0x03>;
+					pins = <0x5c>;
+				};
+
+				b_wifi1_tx_active_pinmux {
+					function = <0x00>;
+					pins = <0x5c>;
+				};
+
+				c_i2c_2_scl_pinmux {
+					function = <0x01>;
+					pins = <0x06>;
+				};
+
+				c_i2c_2_sda_pinmux {
+					function = <0x01>;
+					pins = <0x07>;
+				};
+
+				c_i2c_scl_pinmux {
+					function = <0x03>;
+					pins = <0x3e>;
+				};
+
+				c_i2c_sda_pinmux {
+					function = <0x03>;
+					pins = <0x3f>;
+				};
+
+				c_slan0_sd_rx_los_pinmux {
+					function = <0x00>;
+					pins = <0x28>;
+				};
+
+				c_wifi0_tx_active_pinmux {
+					function = <0x03>;
+					pins = <0x5d>;
+				};
+
+				c_wifi1_tx_active_pinmux {
+					function = <0x00>;
+					pins = <0x5d>;
+				};
+
+				ddr_uart_rx_pinmux {
+					function = <0x02>;
+					pins = <0x20>;
+				};
+
+				ddr_uart_tx_pinmux {
+					function = <0x02>;
+					pins = <0x02>;
+				};
+
+				emmc_ctrl_pinmux {
+					function = <0x01>;
+					phandle = <0x13>;
+					pins = <0x3c 0x3d>;
+				};
+
+				nand_ctrl_pinmux {
+					function = <0x01>;
+					phandle = <0x12>;
+					pins = <0x2d 0x2e 0x2f 0x38 0x39 0x3a>;
+				};
+
+				nand_data_pinmux {
+					function = <0x01>;
+					phandle = <0x11>;
+					pins = <0x30 0x31 0x32 0x33 0x34 0x35 0x36 0x37>;
+				};
+
+				nand_wp_b_pinmux {
+					function = <0x01>;
+					pins = <0x3b>;
+				};
+
+				pcie0_clkreq_b_pinmux {
+					function = <0x01>;
+					pins = <0x45>;
+				};
+
+				pcie0_rst_b_pinmux {
+					function = <0x01>;
+					pins = <0x46>;
+				};
+
+				pmc_gpi_00_pinmux {
+					function = <0x0a>;
+					pins = <0x00>;
+				};
+
+				pmc_gpi_01_pinmux {
+					function = <0x0a>;
+					pins = <0x02>;
+				};
+
+				pmc_gpi_02_pinmux {
+					function = <0x0a>;
+					pins = <0x04>;
+				};
+
+				pmc_gpi_03_pinmux {
+					function = <0x0a>;
+					pins = <0x06>;
+				};
+
+				pmc_gpi_04_pinmux {
+					function = <0x0a>;
+					pins = <0x08>;
+				};
+
+				pmc_gpi_05_pinmux {
+					function = <0x0a>;
+					pins = <0x0a>;
+				};
+
+				pmc_gpi_06_pinmux {
+					function = <0x0a>;
+					pins = <0x28>;
+				};
+
+				pmc_gpi_07_pinmux {
+					function = <0x0a>;
+					pins = <0x2a>;
+				};
+
+				pmc_gpo_00_pinmux {
+					function = <0x0a>;
+					pins = <0x01>;
+				};
+
+				pmc_gpo_01_pinmux {
+					function = <0x0a>;
+					pins = <0x03>;
+				};
+
+				pmc_gpo_02_pinmux {
+					function = <0x0a>;
+					pins = <0x05>;
+				};
+
+				pmc_gpo_03_pinmux {
+					function = <0x0a>;
+					pins = <0x07>;
+				};
+
+				pmc_gpo_04_pinmux {
+					function = <0x0a>;
+					pins = <0x09>;
+				};
+
+				pmc_gpo_05_pinmux {
+					function = <0x0a>;
+					pins = <0x0c>;
+				};
+
+				pmc_gpo_06_pinmux {
+					function = <0x0a>;
+					pins = <0x29>;
+				};
+
+				pmc_gpo_07_pinmux {
+					function = <0x0a>;
+					pins = <0x2b>;
+				};
+
+				reset_out_b_pinmux {
+					function = <0x01>;
+					pins = <0x44>;
+				};
+
+				spim_group_pinmux {
+					function = <0x01>;
+					phandle = <0x1b>;
+					pins = <0x28 0x29 0x2a>;
+				};
+
+				spim_ss0_b_pinmux {
+					function = <0x01>;
+					phandle = <0x1d>;
+					pins = <0x2b>;
+				};
+
+				spim_ss2_b_pinmux {
+					function = <0x02>;
+					pins = <0x2c>;
+				};
+
+				spim_ss3_b_pinmux {
+					function = <0x02>;
+					pins = <0x10>;
+				};
+
+				spim_ss4_b_pinmux {
+					function = <0x02>;
+					pins = <0x11>;
+				};
+
+				spim_ss5_b_pinmux {
+					function = <0x03>;
+					pins = <0x17>;
+				};
+
+				spis_clk_pinmux {
+					function = <0x02>;
+					pins = <0x19>;
+				};
+
+				spis_miso_pinmux {
+					function = <0x02>;
+					pins = <0x01>;
+				};
+
+				spis_mosi_pinmux {
+					function = <0x02>;
+					pins = <0x13>;
+				};
+
+				spis_ss_b_pinmux {
+					function = <0x02>;
+					pins = <0x15>;
+				};
+
+				sys_irq_out_b_pinmux {
+					function = <0x03>;
+					pins = <0x18>;
+				};
+
+				tbus_clk_pinmux {
+					function = <0x0b>;
+					pins = <0x45>;
+				};
+
+				tbus_data_0_pinmux {
+					function = <0x0b>;
+					pins = <0x42>;
+				};
+
+				tbus_data_1_pinmux {
+					function = <0x0b>;
+					pins = <0x43>;
+				};
+
+				tbus_data_2_pinmux {
+					function = <0x0b>;
+					pins = <0x1d>;
+				};
+
+				tbus_data_3_pinmux {
+					function = <0x0b>;
+					pins = <0x17>;
+				};
+
+				tbus_req_pinmux {
+					function = <0x0b>;
+					pins = <0x46>;
+				};
+
+				tpiu_clk_pinmux {
+					function = <0x00>;
+					pins = <0x58>;
+				};
+
+				tpiu_ctl_pinmux {
+					function = <0x00>;
+					pins = <0x57>;
+				};
+
+				tpiu_data_00_pinmux {
+					function = <0x00>;
+					pins = <0x47>;
+				};
+
+				tpiu_data_01_pinmux {
+					function = <0x00>;
+					pins = <0x48>;
+				};
+
+				tpiu_data_02_pinmux {
+					function = <0x00>;
+					pins = <0x49>;
+				};
+
+				tpiu_data_03_pinmux {
+					function = <0x00>;
+					pins = <0x4a>;
+				};
+
+				tpiu_data_04_pinmux {
+					function = <0x00>;
+					pins = <0x4b>;
+				};
+
+				tpiu_data_05_pinmux {
+					function = <0x00>;
+					pins = <0x4c>;
+				};
+
+				tpiu_data_06_pinmux {
+					function = <0x00>;
+					pins = <0x4d>;
+				};
+
+				tpiu_data_07_pinmux {
+					function = <0x00>;
+					pins = <0x4e>;
+				};
+
+				tpiu_data_08_pinmux {
+					function = <0x00>;
+					pins = <0x4f>;
+				};
+
+				tpiu_data_09_pinmux {
+					function = <0x00>;
+					pins = <0x50>;
+				};
+
+				tpiu_data_10_pinmux {
+					function = <0x00>;
+					pins = <0x51>;
+				};
+
+				tpiu_data_11_pinmux {
+					function = <0x00>;
+					pins = <0x52>;
+				};
+
+				tpiu_data_12_pinmux {
+					function = <0x00>;
+					pins = <0x53>;
+				};
+
+				tpiu_data_13_pinmux {
+					function = <0x00>;
+					pins = <0x54>;
+				};
+
+				tpiu_data_14_pinmux {
+					function = <0x00>;
+					pins = <0x55>;
+				};
+
+				tpiu_data_15_pinmux {
+					function = <0x00>;
+					pins = <0x56>;
+				};
+
+				tpiu_data_16_pinmux {
+					function = <0x09>;
+					pins = <0x32>;
+				};
+
+				tpiu_data_17_pinmux {
+					function = <0x09>;
+					pins = <0x33>;
+				};
+
+				tpiu_data_18_pinmux {
+					function = <0x09>;
+					pins = <0x34>;
+				};
+
+				tpiu_data_19_pinmux {
+					function = <0x09>;
+					pins = <0x3c>;
+				};
+
+				tpiu_data_20_pinmux {
+					function = <0x09>;
+					pins = <0x3d>;
+				};
+
+				tpiu_data_21_pinmux {
+					function = <0x09>;
+					pins = <0x1c>;
+				};
+
+				tpiu_data_22_pinmux {
+					function = <0x09>;
+					pins = <0x1d>;
+				};
+
+				tpiu_data_23_pinmux {
+					function = <0x09>;
+					pins = <0x27>;
+				};
+
+				tpiu_data_24_pinmux {
+					function = <0x09>;
+					pins = <0x1f>;
+				};
+
+				tpiu_data_25_pinmux {
+					function = <0x09>;
+					pins = <0x20>;
+				};
+
+				tpiu_data_26_pinmux {
+					function = <0x09>;
+					pins = <0x21>;
+				};
+
+				tpiu_data_27_pinmux {
+					function = <0x09>;
+					pins = <0x22>;
+				};
+
+				tpiu_data_28_pinmux {
+					function = <0x09>;
+					pins = <0x23>;
+				};
+
+				tpiu_data_29_pinmux {
+					function = <0x09>;
+					pins = <0x24>;
+				};
+
+				tpiu_data_30_pinmux {
+					function = <0x09>;
+					pins = <0x25>;
+				};
+
+				tpiu_data_31_pinmux {
+					function = <0x09>;
+					pins = <0x26>;
+				};
+
+				trng_char_clk_pinmux {
+					function = <0x0b>;
+					pins = <0x00>;
+				};
+
+				trng_char_out_00_pinmux {
+					function = <0x0b>;
+					pins = <0x03>;
+				};
+
+				trng_char_out_01_pinmux {
+					function = <0x0b>;
+					pins = <0x04>;
+				};
+
+				trng_char_out_02_pinmux {
+					function = <0x0b>;
+					pins = <0x05>;
+				};
+
+				trng_char_out_03_pinmux {
+					function = <0x0b>;
+					pins = <0x06>;
+				};
+
+				trng_char_out_04_pinmux {
+					function = <0x0b>;
+					pins = <0x01>;
+				};
+
+				trng_char_out_05_pinmux {
+					function = <0x0b>;
+					pins = <0x0c>;
+				};
+
+				trng_char_out_06_pinmux {
+					function = <0x0b>;
+					pins = <0x14>;
+				};
+
+				trng_char_out_07_pinmux {
+					function = <0x0b>;
+					pins = <0x15>;
+				};
+
+				trng_char_out_08_pinmux {
+					function = <0x0b>;
+					pins = <0x0f>;
+				};
+
+				trng_char_out_09_pinmux {
+					function = <0x0b>;
+					pins = <0x10>;
+				};
+
+				trng_char_out_10_pinmux {
+					function = <0x0b>;
+					pins = <0x11>;
+				};
+
+				trng_char_out_11_pinmux {
+					function = <0x0b>;
+					pins = <0x12>;
+				};
+
+				trng_char_out_12_pinmux {
+					function = <0x0b>;
+					pins = <0x13>;
+				};
+
+				trng_char_out_13_pinmux {
+					function = <0x0b>;
+					pins = <0x19>;
+				};
+
+				trng_char_out_14_pinmux {
+					function = <0x0b>;
+					pins = <0x1b>;
+				};
+
+				trng_char_out_15_pinmux {
+					function = <0x0b>;
+					pins = <0x1c>;
+				};
+
+				trng_char_out_16_pinmux {
+					function = <0x0b>;
+					pins = <0x1f>;
+				};
+
+				trng_char_out_17_pinmux {
+					function = <0x0b>;
+					pins = <0x20>;
+				};
+
+				trng_char_out_18_pinmux {
+					function = <0x0b>;
+					pins = <0x2d>;
+				};
+
+				trng_char_out_19_pinmux {
+					function = <0x0b>;
+					pins = <0x2e>;
+				};
+
+				trng_char_out_20_pinmux {
+					function = <0x0b>;
+					pins = <0x2f>;
+				};
+
+				trng_char_out_21_pinmux {
+					function = <0x0b>;
+					pins = <0x30>;
+				};
+
+				trng_char_out_22_pinmux {
+					function = <0x0b>;
+					pins = <0x31>;
+				};
+
+				trng_char_out_23_pinmux {
+					function = <0x0b>;
+					pins = <0x32>;
+				};
+
+				trng_char_out_24_pinmux {
+					function = <0x0b>;
+					pins = <0x33>;
+				};
+
+				trng_char_out_25_pinmux {
+					function = <0x0b>;
+					pins = <0x34>;
+				};
+
+				trng_char_out_26_pinmux {
+					function = <0x0b>;
+					pins = <0x35>;
+				};
+
+				trng_char_out_27_pinmux {
+					function = <0x0b>;
+					pins = <0x36>;
+				};
+
+				trng_char_out_28_pinmux {
+					function = <0x0b>;
+					pins = <0x37>;
+				};
+
+				trng_char_out_29_pinmux {
+					function = <0x0b>;
+					pins = <0x38>;
+				};
+
+				trng_char_out_30_pinmux {
+					function = <0x0b>;
+					pins = <0x39>;
+				};
+
+				trng_char_out_31_pinmux {
+					function = <0x0b>;
+					pins = <0x3a>;
+				};
+
+				uart0_sdin_pinmux {
+					function = <0x01>;
+					phandle = <0x16>;
+					pins = <0x40>;
+				};
+
+				uart0_sdout_pinmux {
+					function = <0x01>;
+					phandle = <0x17>;
+					pins = <0x41>;
+				};
+
+				usb0_pwr_pinmux {
+					function = <0x01>;
+					phandle = <0x08>;
+					pins = <0x42 0x43>;
+				};
+
+				wifi0_c0_femctrl_0_pinmux {
+					function = <0x01>;
+					pins = <0x47>;
+				};
+
+				wifi0_c0_femctrl_1_pinmux {
+					function = <0x01>;
+					pins = <0x48>;
+				};
+
+				wifi0_c0_femctrl_2_pinmux {
+					function = <0x01>;
+					pins = <0x49>;
+				};
+
+				wifi0_c0_femctrl_3_pinmux {
+					function = <0x01>;
+					pins = <0x4a>;
+				};
+
+				wifi0_c1_femctrl_0_pinmux {
+					function = <0x01>;
+					pins = <0x4d>;
+				};
+
+				wifi0_c1_femctrl_1_pinmux {
+					function = <0x01>;
+					pins = <0x4e>;
+				};
+
+				wifi0_c1_femctrl_2_pinmux {
+					function = <0x01>;
+					pins = <0x4f>;
+				};
+
+				wifi0_c1_femctrl_3_pinmux {
+					function = <0x01>;
+					pins = <0x50>;
+				};
+
+				wifi0_femctrl_en_pinmux {
+					function = <0x01>;
+					pins = <0x4c>;
+				};
+
+				wifi0_gci_gpio_0_pinmux {
+					function = <0x07>;
+					pins = <0x16>;
+				};
+
+				wifi0_gci_gpio_1_pinmux {
+					function = <0x07>;
+					pins = <0x1e>;
+				};
+
+				wifi0_gci_gpio_2_pinmux {
+					function = <0x06>;
+					pins = <0x1d>;
+				};
+
+				wifi0_gci_gpio_3_pinmux {
+					function = <0x06>;
+					pins = <0x17>;
+				};
+
+				wifi0_gci_gpio_4_pinmux {
+					function = <0x06>;
+					pins = <0x21>;
+				};
+
+				wifi0_gpio_0_pinmux {
+					function = <0x06>;
+					pins = <0x00>;
+				};
+
+				wifi0_gpio_10_pinmux {
+					function = <0x06>;
+					pins = <0x1f>;
+				};
+
+				wifi0_gpio_11_pinmux {
+					function = <0x06>;
+					pins = <0x2c>;
+				};
+
+				wifi0_gpio_12_pinmux {
+					function = <0x06>;
+					pins = <0x42>;
+				};
+
+				wifi0_gpio_13_pinmux {
+					function = <0x06>;
+					pins = <0x43>;
+				};
+
+				wifi0_gpio_14_pinmux {
+					function = <0x06>;
+					pins = <0x45>;
+				};
+
+				wifi0_gpio_15_pinmux {
+					function = <0x06>;
+					pins = <0x46>;
+				};
+
+				wifi0_gpio_16_pinmux {
+					function = <0x06>;
+					pins = <0x07>;
+				};
+
+				wifi0_gpio_17_pinmux {
+					function = <0x06>;
+					pins = <0x08>;
+				};
+
+				wifi0_gpio_1_pinmux {
+					function = <0x06>;
+					pins = <0x01>;
+				};
+
+				wifi0_gpio_2_pinmux {
+					function = <0x06>;
+					pins = <0x02>;
+				};
+
+				wifi0_gpio_3_pinmux {
+					function = <0x06>;
+					pins = <0x03>;
+				};
+
+				wifi0_gpio_4_pinmux {
+					function = <0x06>;
+					pins = <0x04>;
+				};
+
+				wifi0_gpio_5_pinmux {
+					function = <0x06>;
+					pins = <0x05>;
+				};
+
+				wifi0_gpio_6_pinmux {
+					function = <0x06>;
+					pins = <0x06>;
+				};
+
+				wifi0_gpio_7_pinmux {
+					function = <0x06>;
+					pins = <0x15>;
+				};
+
+				wifi0_gpio_8_pinmux {
+					function = <0x06>;
+					pins = <0x33>;
+				};
+
+				wifi0_gpio_9_pinmux {
+					function = <0x06>;
+					pins = <0x34>;
+				};
+
+				wifi0_jtag_en_pinmux {
+					function = <0x01>;
+					pins = <0x4b>;
+				};
+
+				wifi0_scl_pinmux {
+					function = <0x06>;
+					pins = <0x26>;
+				};
+
+				wifi0_sda_pinmux {
+					function = <0x06>;
+					pins = <0x27>;
+				};
+
+				wifi0_seci_in_pinmux {
+					function = <0x06>;
+					pins = <0x16>;
+				};
+
+				wifi0_seci_out_pinmux {
+					function = <0x06>;
+					pins = <0x1e>;
+				};
+
+				wifi0_tbus_clk_pinmux {
+					function = <0x0b>;
+					pins = <0x47>;
+				};
+
+				wifi0_tbus_data_0_pinmux {
+					function = <0x0b>;
+					pins = <0x49>;
+				};
+
+				wifi0_tbus_data_1_pinmux {
+					function = <0x0b>;
+					pins = <0x4a>;
+				};
+
+				wifi0_tbus_data_2_pinmux {
+					function = <0x0b>;
+					pins = <0x4b>;
+				};
+
+				wifi0_tbus_data_3_pinmux {
+					function = <0x0b>;
+					pins = <0x4c>;
+				};
+
+				wifi0_tbus_req_pinmux {
+					function = <0x0b>;
+					pins = <0x48>;
+				};
+
+				wifi0_tx_active_pinmux {
+					function = <0x03>;
+					pins = <0x5b>;
+				};
+
+				wifi1_blanking_5g_pinmux {
+					function = <0x02>;
+					pins = <0x5c>;
+				};
+
+				wifi1_blanking_6g_pinmux {
+					function = <0x02>;
+					pins = <0x5d>;
+				};
+
+				wifi1_c0_femctrl_0_pinmux {
+					function = <0x01>;
+					pins = <0x51>;
+				};
+
+				wifi1_c0_femctrl_1_pinmux {
+					function = <0x01>;
+					pins = <0x52>;
+				};
+
+				wifi1_c0_femctrl_2_pinmux {
+					function = <0x01>;
+					pins = <0x53>;
+				};
+
+				wifi1_c0_femctrl_3_pinmux {
+					function = <0x01>;
+					pins = <0x54>;
+				};
+
+				wifi1_c1_femctrl_0_pinmux {
+					function = <0x01>;
+					pins = <0x57>;
+				};
+
+				wifi1_c1_femctrl_1_pinmux {
+					function = <0x01>;
+					pins = <0x58>;
+				};
+
+				wifi1_c1_femctrl_2_pinmux {
+					function = <0x01>;
+					pins = <0x59>;
+				};
+
+				wifi1_c1_femctrl_3_pinmux {
+					function = <0x01>;
+					pins = <0x5a>;
+				};
+
+				wifi1_femctrl_en_pinmux {
+					function = <0x01>;
+					pins = <0x56>;
+				};
+
+				wifi1_gci_gpio_0_pinmux {
+					function = <0x00>;
+					pins = <0x16>;
+				};
+
+				wifi1_gci_gpio_1_pinmux {
+					function = <0x01>;
+					pins = <0x1e>;
+				};
+
+				wifi1_gci_gpio_2_pinmux {
+					function = <0x00>;
+					pins = <0x1d>;
+				};
+
+				wifi1_gci_gpio_3_pinmux {
+					function = <0x00>;
+					pins = <0x17>;
+				};
+
+				wifi1_gci_gpio_4_pinmux {
+					function = <0x00>;
+					pins = <0x21>;
+				};
+
+				wifi1_gpio_0_pinmux {
+					function = <0x06>;
+					pins = <0x30>;
+				};
+
+				wifi1_gpio_10_pinmux {
+					function = <0x06>;
+					pins = <0x20>;
+				};
+
+				wifi1_gpio_11_pinmux {
+					function = <0x06>;
+					pins = <0x35>;
+				};
+
+				wifi1_gpio_12_pinmux {
+					function = <0x06>;
+					pins = <0x23>;
+				};
+
+				wifi1_gpio_13_pinmux {
+					function = <0x06>;
+					pins = <0x25>;
+				};
+
+				wifi1_gpio_14_pinmux {
+					function = <0x06>;
+					pins = <0x3c>;
+				};
+
+				wifi1_gpio_15_pinmux {
+					function = <0x06>;
+					pins = <0x3d>;
+				};
+
+				wifi1_gpio_16_pinmux {
+					function = <0x06>;
+					pins = <0x09>;
+				};
+
+				wifi1_gpio_17_pinmux {
+					function = <0x06>;
+					pins = <0x0a>;
+				};
+
+				wifi1_gpio_1_pinmux {
+					function = <0x06>;
+					pins = <0x0c>;
+				};
+
+				wifi1_gpio_2_pinmux {
+					function = <0x06>;
+					pins = <0x31>;
+				};
+
+				wifi1_gpio_3_pinmux {
+					function = <0x06>;
+					pins = <0x32>;
+				};
+
+				wifi1_gpio_4_pinmux {
+					function = <0x06>;
+					pins = <0x0f>;
+				};
+
+				wifi1_gpio_5_pinmux {
+					function = <0x06>;
+					pins = <0x24>;
+				};
+
+				wifi1_gpio_6_pinmux {
+					function = <0x06>;
+					pins = <0x22>;
+				};
+
+				wifi1_gpio_7_pinmux {
+					function = <0x06>;
+					pins = <0x12>;
+				};
+
+				wifi1_gpio_8_pinmux {
+					function = <0x06>;
+					pins = <0x13>;
+				};
+
+				wifi1_gpio_9_pinmux {
+					function = <0x06>;
+					pins = <0x14>;
+				};
+
+				wifi1_jtag_en_pinmux {
+					function = <0x01>;
+					pins = <0x55>;
+				};
+
+				wifi1_scl_pinmux {
+					function = <0x06>;
+					pins = <0x1b>;
+				};
+
+				wifi1_sda_pinmux {
+					function = <0x06>;
+					pins = <0x1c>;
+				};
+
+				wifi1_seci_in_pinmux {
+					function = <0x01>;
+					pins = <0x16>;
+				};
+
+				wifi1_seci_out_pinmux {
+					function = <0x00>;
+					pins = <0x1e>;
+				};
+
+				wifi1_tbus_clk_pinmux {
+					function = <0x0b>;
+					pins = <0x51>;
+				};
+
+				wifi1_tbus_data_0_pinmux {
+					function = <0x0b>;
+					pins = <0x53>;
+				};
+
+				wifi1_tbus_data_1_pinmux {
+					function = <0x0b>;
+					pins = <0x54>;
+				};
+
+				wifi1_tbus_data_2_pinmux {
+					function = <0x0b>;
+					pins = <0x55>;
+				};
+
+				wifi1_tbus_data_3_pinmux {
+					function = <0x0b>;
+					pins = <0x56>;
+				};
+
+				wifi1_tbus_req_pinmux {
+					function = <0x0b>;
+					pins = <0x52>;
+				};
+
+				wifi1_tx_active_pinmux {
+					function = <0x00>;
+					pins = <0x5b>;
+				};
+			};
+		};
+
+		pmc {
+			compatible = "brcm,bca-pmc-3-2";
+			interrupt-names = "pmc-temp-irq";
+			interrupts = <0x00 0x1d 0x04>;
+			reg = <0x301018 0x5080 0x320000 0x240 0x300400 0x5d0 0x3c0000 0x4000 0x380000 0x1000>;
+			reg-names = "pmc", "procmon", "maestro", "itcm", "dtcm";
+		};
+
+		rng {
+			compatible = "brcm,iproc-rng200";
+			reg = <0xb80 0x30>;
+			u-boot,dm-pre-reloc;
+		};
+
+		sdhci {
+			bus-width = <0x08>;
+			compatible = "brcm,bcm63xx-sdhci";
+			interrupts = <0x00 0x27 0x04>;
+			mmc-ddr-3_3v;
+			no-1-8-v;
+			pinctrl-0 = <0x13>;
+			pinctrl-names = "default";
+			reg = <0x20000 0x100 0x20300 0x200 0x20500 0x40 0x10300 0x100 0x20200 0x100>;
+			reg-names = "sdhci-base", "sdhci-topcfg", "sdhci-boot", "sdhci-ahbss-ctrl", "cqhci_mem";
+			sdhci-pll-baseclk-mhz = <0x1388>;
+			sdhci-pll-valid-op-mhz = <0x64 0x7d 0x9c 0xb9 0xc8>;
+			status = "okay";
+			u-boot,dm-pre-reloc;
+		};
+
+		serial0 {
+			#address-cells = <0x01>;
+			#size-cells = <0x01>;
+			clock = <0x2faf080>;
+			clock-names = "uartclk", "apb_pclk";
+			clocks = <0x15 0x15>;
+			compatible = "arm,pl011", "arm,primecell";
+			interrupts = <0x00 0x20 0x04>;
+			pinctrl-0 = <0x16 0x17>;
+			pinctrl-names = "default";
+			reg = <0x12000 0x1000>;
+			status = "okay";
+		};
+
+		serial1 {
+			#address-cells = <0x01>;
+			#size-cells = <0x01>;
+			clock = <0x2faf080>;
+			clock-names = "uartclk", "apb_pclk";
+			clocks = <0x15 0x15>;
+			compatible = "arm,pl011", "arm,primecell";
+			interrupts = <0x00 0x21 0x04>;
+			pinctrl-0 = <0x18 0x19>;
+			pinctrl-names = "default";
+			reg = <0x13000 0x1000>;
+			status = "okay";
+		};
+
+		serial3 {
+			#address-cells = <0x01>;
+			#size-cells = <0x01>;
+			clock = <0x2faf080>;
+			clock-names = "uartclk", "apb_pclk";
+			clocks = <0x15 0x15>;
+			compatible = "arm,pl011", "arm,primecell";
+			interrupts = <0x00 0x21 0x04>;
+			reg = <0x15000 0x1000>;
+			status = "disabled";
+		};
+
+		sotp {
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			compatible = "brcm,skp";
+			reg = <0x5000 0x500>;
+			status = "okay";
+		};
+
+		spi {
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			clock-names = "hsspi", "pll";
+			clocks = <0x1c 0x1c>;
+			compatible = "brcm,bcmbca-hsspi-v1.1";
+			num-cs = <0x08>;
+			reg = <0x1000 0x600 0x2610 0x04>;
+			reg-names = "hsspi", "spim-ctrl";
+			spi-max-frequency = <0x5f5e100>;
+			status = "okay";
+
+			spi-nand@0 {
+				#address-cells = <0x01>;
+				#size-cells = <0x00>;
+				compatible = "spi-nand";
+				reg = <0x00>;
+				reg-names = "spi-nand";
+				spi-max-frequency = <0x5f5e100>;
+				spi-rx-bus-width = <0x02>;
+				spi-tx-bus-width = <0x02>;
+				status = "okay";
+				u-boot,dm-pre-reloc;
+			};
+
+			spi-nor@0 {
+				#address-cells = <0x01>;
+				#size-cells = <0x00>;
+				compatible = "jedec,spi-nor";
+				label = "spi-nor.0";
+				pinctrl-0 = <0x1d>;
+				pinctrl-names = "default";
+				reg = <0x00>;
+				spi-max-frequency = <0x2faf080>;
+				status = "disabled";
+				u-boot,dm-pre-reloc;
+			};
+
+			voice7 {
+				compatible = "bcm-spi-voice";
+				pinctrl-0 = <0x1e 0x1f 0x20 0x21>;
+				pinctrl-names = "default";
+				reg = <0x07>;
+				spi-index = <0x07>;
+				spi-max-frequency = <0xfa000>;
+			};
+		};
+
+		strap {
+			boot-select-0 = <0x00 0x01>;
+			boot-select-1 = <0x01 0x01>;
+			boot-select-2 = <0x02 0x01>;
+			boot-select-3 = <0x03 0x01>;
+			boot-select-4 = <0x04 0x01>;
+			boot-select-5 = <0x05 0x01>;
+			bootrom-boot = <0x0c 0x01>;
+			compatible = "brcm,strap";
+			reg = <0x2600 0x04>;
+			strap-cpu-slow-freq = <0x10 0x01>;
+		};
+
+		trng {
+			compatible = "brcm,bcmbca-trng";
+			reg = <0x3800 0x800>;
+			u-boot,dm-pre-reloc;
+		};
+
+		watchdog {
+			clocks = <0x15>;
+			compatible = "brcm,bcm96xxx-wdt", "brcm,bcm6345-wdt";
+			interrupts = <0x00 0x10 0x04>;
+			phandle = <0x2a>;
+			reg = <0x480 0x10>;
+			status = "okay";
+			timeout-sec = <0x50>;
+		};
+
+		wdt-reboot {
+			compatible = "wdt-reboot";
+			wdt = <0x2a>;
+		};
+	};
+
+	plat_rsvmem_cached_device {
+		compatible = "brcm,plat-rsvmem";
+		dma-coherent;
+		memory-region = <0x07>;
+	};
+
+	plat_rsvmem_uncached_device {
+		compatible = "brcm,plat-rsvmem";
+		memory-region = <0x07>;
+
+		dt_reserved_dhd0 {
+			rsvd-size = <0x00>;
+		};
+
+		dt_reserved_dhd1 {
+			rsvd-size = <0x00>;
+		};
+
+		dt_reserved_dhd2 {
+			rsvd-size = <0x00>;
+		};
+
+		dt_reserved_dhd3 {
+			rsvd-size = <0x00>;
+		};
+	};
+
+	pmu {
+		compatible = "arm,cortex-a7-pmu";
+		interrupt-affinity = <0x03 0x04 0x05 0x06>;
+		interrupts = <0x00 0x07 0x04 0x00 0x08 0x04 0x00 0x09 0x04 0x00 0x0a 0x04>;
+	};
+
+	psci {
+		compatible = "arm,psci-0.2";
+		cpu_off = <0x01>;
+		cpu_on = <0x02>;
+		method = "smc";
+	};
+
+	reserved-memory {
+		#address-cells = <0x02>;
+		#size-cells = <0x02>;
+		ranges;
+
+		dt_reserved_cma {
+			align = <0x100000>;
+			compatible = "shared-dma-pool";
+			phandle = <0x07>;
+			reg = <0x00 0x00 0x00 0x00>;
+			reusable;
+		};
+	};
+
+	timer {
+		arm,cpu-registers-not-fw-configured = <0x01>;
+		compatible = "arm,armv7-timer";
+		interrupts = <0x01 0x0d 0xf08 0x01 0x0e 0xf08 0x01 0x0b 0xf08 0x01 0x0a 0xf08>;
+	};
+
+	ubus-bus {
+		#address-cells = <0x01>;
+		#size-cells = <0x01>;
+		compatible = "simple-bus";
+		ranges = <0x00 0x00 0x80000000 0x70000000>;
+
+		bdinfo {
+			label = "bdinfo";
+			phandle = <0x0e>;
+		};
+
+		brcm-therm {
+			compatible = "brcm,therm";
+			reg = <0x106037c 0x04>;
+			reg-names = "bac_cpu_therm_temp";
+			status = "okay";
+		};
+
+		ccb {
+			compatible = "brcm,ccb";
+			reg = <0x1201000 0x80>;
+		};
+
+		ephyled {
+			compatible = "brcm,ephy-led";
+			led_reg_max = <0x07>;
+			reg = <0x28017c 0x04 0x280108 0x0c 0x280144 0x0c 0x280150 0x0c>;
+			reg-names = "aggregate_ctrl", "led_reg_0", "led_reg_5", "led_reg_6";
+		};
+
+		ethphytop {
+			compatible = "brcm,eth-phy-top";
+			reg = <0x280000 0x200>;
+			status = "okay";
+		};
+
+		mdio_sf2 {
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			bus-type = "DSL_ETHSW";
+			compatible = "simple-bus";
+
+			phy_cascade0 {
+				compatible = "brcm,bcaphy";
+				phy-external;
+				phy-type = "EXT3";
+				reg = <0x14>;
+				status = "disabled";
+			};
+
+			phy_cascade1 {
+				compatible = "brcm,bcaphy";
+				phy-external;
+				phy-type = "EXT3";
+				reg = <0x15>;
+				status = "disabled";
+			};
+
+			phy_ext_gphy0 {
+				compatible = "brcm,bcaphy";
+				phandle = <0x36>;
+				phy-type = "EGPHY";
+				reg = <0x00>;
+				status = "okay";
+			};
+
+			phy_ext_gphy1 {
+				compatible = "brcm,bcaphy";
+				phandle = <0x37>;
+				phy-type = "EGPHY";
+				reg = <0x01>;
+				status = "okay";
+			};
+
+			phy_ext_gphy2 {
+				compatible = "brcm,bcaphy";
+				phandle = <0x38>;
+				phy-type = "EGPHY";
+				reg = <0x02>;
+				status = "okay";
+			};
+
+			phy_ext_gphy3 {
+				compatible = "brcm,bcaphy";
+				phandle = <0x39>;
+				phy-type = "EGPHY";
+				reg = <0x03>;
+				status = "okay";
+			};
+
+			phy_gphy {
+				compatible = "brcm,bcaphy";
+				phandle = <0x0d>;
+				phy-type = "EGPHY";
+				reg = <0x08>;
+				status = "okay";
+			};
+
+			phy_serdes0 {
+				compatible = "brcm,bcaphy";
+				config-speed = <0x9c4>;
+				config-xfi = "2500Base-X";
+				force-2p5g-10gvco;
+				phandle = <0x0f>;
+				phy-extswitch;
+				phy-type = "10GAE";
+				phy-xfi-rx-polarity-inverse;
+				phy-xfi-tx-polarity-inverse;
+				reg = <0x06>;
+				serdes-core = <0x00>;
+				serdes-lane = <0x00>;
+				status = "okay";
+			};
+
+			phy_serdes1 {
+				compatible = "brcm,bcaphy";
+				phandle = <0x10>;
+				phy-type = "10GAE";
+				reg = <0x07>;
+				serdes-core = <0x01>;
+				serdes-lane = <0x00>;
+				status = "disabled";
+			};
+		};
+
+		mdiosf2 {
+			compatible = "brcm,mdio-sf2";
+			reg = <0x286000 0x10>;
+		};
+
+		memory_controller {
+			compatible = "brcm,bcm-memc";
+			reg = <0x60200 0x04 0x60204 0x04 0x60208 0x04 0x60724 0x04 0x60924 0x04 0x60744 0x04 0x60944 0x04 0x4000c 0x04 0x40008 0x04>;
+			reg-names = "phyctl_idle_pad_ctl", "phyctl_idle_pad_en0", "phyctl_idle_pad_en1", "phybl0_idle_pad_ctl", "phybl1_idle_pad_ctl", "phybl0_clock_idle", "phybl1_clock_idle", "auto_self_refresh", "glb_gcfg";
+		};
+
+		misc_io {
+			compatible = "brcm,misc-io";
+			misc-emmc-cktap-ctrl = <0xff80264c 0x04>;
+			misc-periph-chip-id-mask = <0xfffff000>;
+			misc-periph-chip-id-rev = <0xff800000 0x04>;
+			misc-periph-chip-id-shift = <0x0c>;
+			misc-periph-chip-rev-mask = <0xfff>;
+			misc-periph-int-ctrl = <0xff80260c 0x04>;
+			sdio-emmc-clk-sel-mask = <0x10000>;
+		};
+
+		pcie {
+			brcm,pllclkid = <0x00>;
+			compatible = "brcm,bcm-pcie";
+			device_type = "cpci";
+			reg = <0x1061000 0x1000>;
+		};
+
+		pcie@0 {
+			#address-cells = <0x03>;
+			#interrupt-cells = <0x01>;
+			#size-cells = <0x02>;
+			brcm,coreid = <0x00>;
+			compatible = "brcm,bcm963xx-pcie";
+			device_type = "pci";
+			interrupt-map = <0x00 0x00 0x00 0x00 0x01 0x00 0x4a 0x04>;
+			interrupt-map-mask = <0x00 0x00 0x00 0x00>;
+			interrupt-names = "intr";
+			interrupts = <0x00 0x4a 0x04>;
+			linux,pci-domain = <0x02>;
+			ranges = <0x2000000 0x00 0xc0000000 0x40000000 0x00 0x10000000>;
+			reg = <0x80000 0xb000>;
+			status = "disabled";
+		};
+
+		serdes {
+			compatible = "brcm,serdes1";
+			reg = <0x282000 0x1300>;
+		};
+
+		sf2@200000 {
+			compatible = "brcm,enet", "brcm,bcmbca-sf2";
+			label = "bcmsw";
+			phandle = <0x09>;
+			phy_base = <0x08>;
+			phy_wkard_timeout = <0x61a8>;
+			reg = <0x200000 0x72724 0x274000 0x20 0x286000 0x10 0x281024 0x04 0x281018 0x04>;
+			reg-names = "switchcore-base", "switchreg-base", "switchmdio-base", "sphy-ctrl", "phy-test-ctrl";
+			sw-type = "SF2_SW";
+
+			ports {
+				#address-cells = <0x01>;
+				#size-cells = <0x00>;
+
+				port_gphy {
+					gmii-direct;
+					mac-type = "SF2MAC";
+					mtd-mac-address = <0x0e 0xde00>;
+					mtd-mac-address-increment = <0x01>;
+					phy-handle = <0x0d>;
+					phy-mode = "gmii";
+					reg = <0x00>;
+					status = "okay";
+				};
+
+				port_imp {
+					gmii-direct;
+					mac-type = "SF2MAC";
+					management;
+					phy-mode = "gmii";
+					reg = <0x08>;
+					status = "okay";
+				};
+
+				port_sgmii0 {
+					link = <0x0a>;
+					mac-type = "SF2MAC";
+					phy-handle = <0x0f>;
+					phy-mode = "serdes";
+					reg = <0x05>;
+					shrink-ipg;
+					status = "okay";
+				};
+
+				port_sgmii1 {
+					mac-type = "SF2MAC";
+					phy-handle = <0x10>;
+					phy-mode = "serdes";
+					reg = <0x06>;
+					status = "disabled";
+				};
+			};
+		};
+
+		spu_crypto {
+			brcm,num_spu = <0x01>;
+			brcm,spu_type = <0x02>;
+			compatible = "brcm,spu-crypto";
+			dma-coherent;
+			reg = <0x3800000 0x400000>;
+			status = "okay";
+		};
+
+		spu_flexrm {
+			brcm,num_ae = <0x01>;
+			brcm,num_chan = <0x04>;
+			compatible = "brcm,spu-flexrm";
+			dma-coherent;
+			interrupts = <0x00 0x40 0x04 0x00 0x41 0x04 0x00 0x42 0x04 0x00 0x43 0x04>;
+			reg = <0x3800000 0x400000>;
+			status = "okay";
+		};
+
+		spu_pdc {
+			brcm,num_chan = <0x04>;
+			compatible = "brcm,spu-pdc";
+			interrupts = <0x00 0x40 0x04>;
+			reg = <0x3800000 0x400000>;
+			status = "disabled";
+		};
+
+		swblks {
+			compatible = "brcm,swblks";
+			phy_base = <0x08>;
+			reg = <0x200000 0x72724 0x274000 0x20 0x280000 0x20 0x286000 0x10 0x274800 0x230 0x274b00 0x100 0x274c00 0x100 0x281024 0x04>;
+			reg-names = "switchcore-base", "switchreg-base", "switch-eth-misc", "switchmdio-base", "switchacb-base", "switchlfh-base", "switchsib-base", "sphy-ctrl";
+		};
+
+		sysport-blk {
+			compatible = "brcm,sysport-blk";
+			interrupt-names = "sysport-irq-0", "sysport-irq-1", "sysport-irq-2", "sysport-irq-3", "sysport-irq-4", "sysport-irq-5";
+			interrupts = <0x00 0x4c 0x04 0x00 0x4d 0x04 0x00 0x4e 0x04 0x00 0x4f 0x04 0x00 0x50 0x04 0x00 0x51 0x04>;
+			reg = <0x340000 0x10000>;
+			reg-names = "sysport-base";
+		};
+
+		systemport@0x340000 {
+			compatible = "brcm,bcmbca-systemport-v2.0";
+			ethsw = <0x09>;
+			ethsw_ext = <0x0a>;
+			reg = <0x340400 0x2c 0x342000 0x1288 0x344000 0xe60 0x340000 0x5c>;
+			reg-names = "systemport-rbuf-base", "systemport-rdma-base", "systemport-tdma-base", "systemport-topctrl-base";
+		};
+
+		ubus {
+			#address-cells = <0x01>;
+			#size-cells = <0x01>;
+			compatible = "simple-bus";
+			ranges;
+
+			ubus_dcm_sys {
+				compatible = "brcm,bca-ubus4-dcm";
+				flags = <0x00>;
+				reg = <0x3000080 0x80>;
+				reg-names = "ubus_dcm_clk";
+			};
+
+			ubus_sys {
+				#address-cells = <0x01>;
+				#size-cells = <0x01>;
+				compatible = "brcm,bca-ubus4";
+				flags = <0x00>;
+				ranges;
+				reg = <0x3000000 0x80 0x3000200 0x80>;
+				reg-names = "ubus_systop", "ubus_registration";
+
+				ubus_mst {
+					reg = <0x3020000 0x4000 0x3010000 0x4000 0x3030000 0x4000 0x3040000 0x4000 0x3048000 0x4000 0x3050000 0x4000 0x3060000 0x4000 0x3068000 0x4000 0x3070000 0x4000 0x3078000 0x4000>;
+					reg-names = "BIU", "PER", "PCIE0", "SPU", "USB", "SNP", "WIFI0", "WIFI1", "MLO0", "MLO1";
+				};
+			};
+		};
+
+		usb0_xhci {
+			compatible = "brcm,bcmbca-xhci";
+			interrupts = <0x00 0x47 0x04>;
+			reg = <0xc0000 0x2004 0xcc100 0x5e4>;
+			reg-names = "usb-xhci", "xhci-gbl";
+			status = "okay";
+			usb3-lpm-capable;
+			xhci-no-companion;
+		};
+
+		usb_ctrl {
+			compatible = "brcm,bcmbca-usb-ctrl";
+			pinctrl-0 = <0x08>;
+			pinctrl-names = "default";
+			pwron-bias-pull-up;
+			reg = <0xcf200 0x128>;
+			reg-names = "usb-ctrl";
+			status = "okay";
+			xhci-enable;
+		};
+
+		vpcie@0 {
+			brcm,coreid = <0x00>;
+			brcm,devid = <0x603b>;
+			compatible = "brcm,bcm963xx-vpcie";
+			device_type = "vpci";
+			interrupts = <0x00 0x60 0x04 0x00 0x61 0x04 0x00 0x62 0x04 0x00 0x65 0x04 0x00 0x63 0x04 0x00 0x64 0x04 0x00 0x66 0x04 0x00 0x67 0x04 0x00 0x68 0x04 0x00 0x69 0x04>;
+			linux,pci-domain = <0x00>;
+			reg = <0x10000000 0x8000000 0xe0000 0x100>;
+			status = "okay";
+		};
+
+		vpcie@1 {
+			brcm,coreid = <0x01>;
+			brcm,devid = <0x6038>;
+			compatible = "brcm,bcm963xx-vpcie";
+			device_type = "vpci";
+			interrupts = <0x00 0x6a 0x04 0x00 0x6b 0x04 0x00 0x6c 0x04 0x00 0x6f 0x04 0x00 0x6d 0x04 0x00 0x6e 0x04 0x00 0x70 0x04 0x00 0x71 0x04 0x00 0x72 0x04 0x00 0x73 0x04>;
+			linux,pci-domain = <0x01>;
+			reg = <0x18000000 0x8000000 0xf0000 0x100>;
+			status = "okay";
+		};
+	};
+
+	vreg_sync {
+		compatible = "brcm,vreg-sync";
+		pinctrl-0 = <0x33 0x34>;
+		pinctrl-names = "default";
+		status = "okay";
+	};
+};

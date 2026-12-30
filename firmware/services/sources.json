@@ -1,0 +1,83 @@
+{
+  "podkop": {
+    "repo": "itdoginfo/podkop",
+    "commit": "da8bd40983aaab4d29614d38c8d6214d0a217e3e",
+    "ref": "0.7.24",
+    "url": "https://codeload.github.com/itdoginfo/podkop/tar.gz/da8bd40983aaab4d29614d38c8d6214d0a217e3e",
+    "archive": "podkop-da8bd40983aaab4d29614d38c8d6214d0a217e3e.tar.gz",
+    "sha256": "ee7198671f98b16de3e2b54e1f81250ec7e7f0e8b3faf6b1cd53b38bff6a3b2a",
+    "bytes": 222231
+  },
+  "youtubeUnblock": {
+    "repo": "Waujito/youtubeUnblock",
+    "commit": "4a223b03508e564dace57c1a7f3fc6bc2636b8cd",
+    "ref": "v1.3.1",
+    "url": "https://codeload.github.com/Waujito/youtubeUnblock/tar.gz/4a223b03508e564dace57c1a7f3fc6bc2636b8cd",
+    "archive": "youtubeUnblock-4a223b03508e564dace57c1a7f3fc6bc2636b8cd.tar.gz",
+    "sha256": "5e05373968af8df1cf9825c51de21a6edbfbc5df6962207661585dcb36ec5027",
+    "bytes": 286173
+  },
+  "amneziawg-linux-kernel-module": {
+    "repo": "amnezia-vpn/amneziawg-linux-kernel-module",
+    "commit": "63ed35de3d3f135b17e8eae0b84949e7700303be",
+    "ref": "master",
+    "url": "https://codeload.github.com/amnezia-vpn/amneziawg-linux-kernel-module/tar.gz/63ed35de3d3f135b17e8eae0b84949e7700303be",
+    "archive": "amneziawg-linux-kernel-module-63ed35de3d3f135b17e8eae0b84949e7700303be.tar.gz",
+    "sha256": "e5c598f9dcfc8815a2fcce2a3557ae46456df2bcfd894287e0871f1220fbbd89",
+    "bytes": 410745
+  },
+  "amneziawg-tools": {
+    "repo": "amnezia-vpn/amneziawg-tools",
+    "commit": "ee0f0a9aa34ff0a0da4b3433b9512781cfe02843",
+    "ref": "v3.1.20260812",
+    "url": "https://codeload.github.com/amnezia-vpn/amneziawg-tools/tar.gz/ee0f0a9aa34ff0a0da4b3433b9512781cfe02843",
+    "archive": "amneziawg-tools-ee0f0a9aa34ff0a0da4b3433b9512781cfe02843.tar.gz",
+    "sha256": "22438f231d39ea27e4bdc69707ec3103357f3cecc9ad3eecba18a61e5b39c9b9",
+    "bytes": 161936
+  },
+  "amneziawg-openwrt": {
+    "repo": "amnezia-vpn/amneziawg-openwrt",
+    "commit": "56bf9fed93df48d2b747edd6e7a7c5fbe2b01afe",
+    "ref": "master",
+    "url": "https://codeload.github.com/amnezia-vpn/amneziawg-openwrt/tar.gz/56bf9fed93df48d2b747edd6e7a7c5fbe2b01afe",
+    "archive": "amneziawg-openwrt-56bf9fed93df48d2b747edd6e7a7c5fbe2b01afe.tar.gz",
+    "sha256": "ad1f1c68efb4d4feb08e4a3df45dba2a22b0f33da2708826b02446362f39bff8",
+    "bytes": 24855
+  },
+  "AdGuardHome": {
+    "repo": "AdguardTeam/AdGuardHome",
+    "commit": "003d6e1e15e04127f6d6d5e2f5c1aa843130752a",
+    "ref": "v0.107.80",
+    "url": "https://codeload.github.com/AdguardTeam/AdGuardHome/tar.gz/003d6e1e15e04127f6d6d5e2f5c1aa843130752a",
+    "archive": "AdGuardHome-003d6e1e15e04127f6d6d5e2f5c1aa843130752a.tar.gz",
+    "sha256": "02e50c1807f7336af20b57248470acd4c59ada8b708d1d9cb9c21cd5a7935977",
+    "bytes": 3558032
+  },
+  "sing-box": {
+    "repo": "SagerNet/sing-box",
+    "commit": "c005f35300ce76427dc285481ec5695f5b179cd2",
+    "ref": "v1.14.4",
+    "url": "https://codeload.github.com/SagerNet/sing-box/tar.gz/c005f35300ce76427dc285481ec5695f5b179cd2",
+    "archive": "sing-box-c005f35300ce76427dc285481ec5695f5b179cd2.tar.gz",
+    "sha256": "1c4d2b3bf261a8d98e1b026be0bbcddbcb3f53bbca77eb15e8f25f7d4e602e59",
+    "bytes": 1986485
+  },
+  "awg-openwrt-ui": {
+    "repo": "Slava-Shchipunov/awg-openwrt",
+    "ref": "master",
+    "commit": "03b62269e2edc168504f057cffaafda11b25ed92",
+    "archive": "awg-openwrt-ui-03b62269e2edc168504f057cffaafda11b25ed92.tar.gz",
+    "url": "https://codeload.github.com/Slava-Shchipunov/awg-openwrt/tar.gz/03b62269e2edc168504f057cffaafda11b25ed92",
+    "sha256": "5705ecb06b38b7494f4c0731ffe09e5686867451f9f67435bad6184900386135",
+    "bytes": 66694
+  },
+  "youtube-openwrt": {
+    "repo": "Waujito/youtubeUnblock",
+    "ref": "openwrt",
+    "commit": "ac46b81abb03b839a524036982f4a8eb5fb2faf9",
+    "archive": "youtube-openwrt-ac46b81abb03b839a524036982f4a8eb5fb2faf9.tar.gz",
+    "url": "https://codeload.github.com/Waujito/youtubeUnblock/tar.gz/ac46b81abb03b839a524036982f4a8eb5fb2faf9",
+    "sha256": "215aa40f2fc8227225d1286ca359c3b615e0b4945ebac704327fe7b2f993a94f",
+    "bytes": 28263
+  }
+}

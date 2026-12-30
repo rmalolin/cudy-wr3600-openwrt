@@ -1,0 +1,98 @@
+{
+  "id": "wr3600-r77-41",
+  "base_candidate": 41,
+  "kernel_release": "6.6.162-cudy-current",
+  "native_package_revision": "r2",
+  "native_modules": [
+    "amneziawg.ko",
+    "bcm_shim.ko",
+    "bridge.ko",
+    "cfg80211.ko",
+    "chacha-neon.ko",
+    "curve25519-neon.ko",
+    "enet6764.ko",
+    "extsw6764.ko",
+    "h30_bpm_live.ko",
+    "h30_irqgate.ko",
+    "h30_ubus_all.ko",
+    "hnd.ko",
+    "ip6_udp_tunnel.ko",
+    "ipv6.ko",
+    "libchacha20poly1305.ko",
+    "libcurve25519-generic.ko",
+    "llc.ko",
+    "nf_conntrack.ko",
+    "nf_defrag_ipv4.ko",
+    "nf_defrag_ipv6.ko",
+    "nf_nat.ko",
+    "nf_reject_ipv4.ko",
+    "nf_reject_ipv6.ko",
+    "nf_socket_ipv4.ko",
+    "nf_socket_ipv6.ko",
+    "nf_tables.ko",
+    "nf_tproxy_ipv4.ko",
+    "nf_tproxy_ipv6.ko",
+    "nfnetlink.ko",
+    "nfnetlink_queue.ko",
+    "nft_chain_nat.ko",
+    "nft_ct.ko",
+    "nft_fib.ko",
+    "nft_fib_ipv4.ko",
+    "nft_limit.ko",
+    "nft_log.ko",
+    "nft_masq.ko",
+    "nft_nat.ko",
+    "nft_queue.ko",
+    "nft_redir.ko",
+    "nft_reject.ko",
+    "nft_reject_inet.ko",
+    "nft_reject_ipv4.ko",
+    "nft_reject_ipv6.ko",
+    "nft_socket.ko",
+    "nft_tproxy.ko",
+    "poly1305-arm.ko",
+    "serdes6764.ko",
+    "stp.ko",
+    "udp_tunnel.ko",
+    "vpcie66.ko",
+    "wl.ko",
+    "wlshared.ko"
+  ],
+  "rootfs_block_bytes": 1048576,
+  "rootfs_capacity_bytes": 24506368,
+  "rootfs_compression": {
+    "algorithm": "xz",
+    "bcj": [
+      "arm",
+      "armthumb"
+    ],
+    "preset": 9,
+    "extreme": true
+  },
+  "services_default_enabled": false,
+  "adguardhome": {
+    "web_bind": "192.168.1.1:3000",
+    "dns_target": "127.0.0.10:53",
+    "work_dir": "/tmp/adguardhome",
+    "go_soft_memory_limit_bytes": 67108864
+  },
+  "sing_box": {
+    "tags": [
+      "with_utls",
+      "with_clash_api"
+    ],
+    "compiler_options": [
+      "-gcflags=all=-l"
+    ],
+    "go_soft_memory_limit_bytes": 67108864
+  },
+  "marks": {
+    "podkop_fakeip": "0x00100000",
+    "podkop_outbound": "0x00200000",
+    "amneziawg_reserved": "0x00400000",
+    "youtube_injection": "0x00008000"
+  },
+  "nfqueue": 537,
+  "hardware_qualified": false,
+  "metadata_activation_permitted": false
+}

@@ -1,0 +1,73 @@
+#!/bin/sh
+/bin/busybox --install -s /bin
+export PATH=/bin:/sbin:/usr/bin:/usr/sbin
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev
+mkdir -p /dev/pts
+mount -t devpts devpts /dev/pts
+mount -t tmpfs -o mode=700 tmpfs /tmp
+exec >/dev/console 2>&1
+mark() {
+    current=$(devmem 0xff802628 32) || return
+    devmem 0xff802628 32 $(((current & 0x00ffffff) | ($1 << 24)))
+}
+enet_failure_marker() {
+    case "$1" in
+        *'cannot map procmon window'*) echo 0xe0 ;;
+        *'PMB config register is not plausible'*) echo 0xe1 ;;
+        *'cannot map one of the sf2 register windows'*) echo 0xe4 ;;
+        *'cannot map one of the systemport register windows'*) echo 0xe9 ;;
+        *'no 32-bit DMA mask'*|*'bytes of DMA memory'*|*"outside the descriptor's address range"*) echo 0xea ;;
+        *'switch software reset never completed'*) echo 0xe5 ;;
+        *'switch core reads as all-ones'*|*'switch_mode write did not stick'*) echo 0xe6 ;;
+        *'MDIO command '*' stayed busy'*) echo 0xe7 ;;
+        *'MDIO is dead'*) echo 0xe8 ;;
+        *'register_netdev failed'*) echo 0xed ;;
+        *) echo "$2" ;;
+    esac
+}
+
+wait_for_lan() {
+    remaining=30
+    while test "$remaining" -gt 0; do
+        test -d /sys/class/net/eth1 && return 0
+        sleep 1
+        remaining=$((remaining - 1))
+    done
+    test -d /sys/class/net/eth1
+}
+
+echo 90 > /proc/bcm96764_wdt_kick_secs
+echo 0 > /proc/sys/net/ipv4/ip_forward
+wait_for_return() { while true; do sleep 30; done; }
+mark 0x20
+insmod /lib/modules/enet6764.ko split=1 tag_fmt=1 wan_port=0
+probe_marker=$(devmem 0xff802628 32)
+probe_marker=$(((probe_marker >> 24) & 255))
+if ! wait_for_lan; then
+    failure=$(enet_failure_marker "$(dmesg)" "$probe_marker")
+    mark "$failure"
+    wait_for_return
+fi
+insmod /lib/modules/serdes6764.ko cores=0x1
+insmod /lib/modules/extsw6764.ko
+ip link set eth0 down
+ip link set eth1 down
+echo 300 > /proc/bcm96764_wdt_kick_secs
+mark 0x30
+test "$(cat /sys/class/ubi/ubi0_6/name)" = rootfs2 || wait_for_return
+@METADATA@ || wait_for_return
+test "$(sha256sum /dev/ubi0_6 | cut -d ' ' -f1)" = @ROOTFS@ || wait_for_return
+remaining=30
+while test ! -b /dev/ubiblock0_6 && test "$remaining" -gt 0; do sleep 1; remaining=$((remaining-1)); done
+test -b /dev/ubiblock0_6 || wait_for_return
+mount -t squashfs -o ro /dev/ubiblock0_6 /newroot || wait_for_return
+grep -qx CUDY_BUILD=41 /newroot/etc/cudy-release || wait_for_return
+test -x /newroot/sbin/init || wait_for_return
+mark 0x31
+mount -o move /dev /newroot/dev || wait_for_return
+umount /sys || wait_for_return
+umount /proc || wait_for_return
+umount /tmp || wait_for_return
+exec switch_root /newroot /sbin/init

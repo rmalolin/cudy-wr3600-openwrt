@@ -1,0 +1,128 @@
+--- a/arch/arm/kernel/head.S
++++ b/arch/arm/kernel/head.S
+@@ -89,16 +89,19 @@
+  */
+ 	.arm
+ 
++#include <asm/cudy-boot-policy.h>
+ 	__HEAD
+ ENTRY(stext)
+-	@ Return to committed factory slot even if the MMU transition hangs.
++	@ Preserve the onceboot return; default native boots stay pending until health ACK.
+ 	movw	r4, #0x2628
+ 	movt	r4, #0xff80
+ 	ldr	r5, [r4]
+ 	bic	r5, r5, #0xff000000
+ 	bic	r5, r5, #0xff
+ 	orr	r5, r5, #0x10000000
+-	orr	r5, r5, #0x34
++	tst	r5, #CUDY_BOOT_PREVIOUS_ACTIVATE
++	orrne	r5, r5, #CUDY_BOOT_HEALTHY_REASON
++	orreq	r5, r5, #CUDY_BOOT_PENDING_REASON
+ 	str	r5, [r4]
+ 	dsb	sy
+ 	@ Arm the known BCM6345 watchdog before any CPU/MMU setup (20 s nominal).
+--- a/arch/arm/mach-bcm/bcm96764.c
++++ b/arch/arm/mach-bcm/bcm96764.c
+@@ -8,9 +8,10 @@
+  * RMW bits [23:0], so bits [31:24] are ours. Stock Linux reads them back
+  * after the fallback boot via obs/bootmark.ko (/proc/bootmark).
+  *
+- * Safety: bits [7:0] must read LINUX_RUN|WATCHDOG (0x34) before any SW
+- * reset, otherwise TPL treats the image as crashed and re-selects it; bit 0
+- * (ACTIVATE) must be 0 or TPL boots the non-committed slot again.
++ * A onceboot native entry clears ACTIVATE so a failed boot returns to the
++ * committed factory slot. A default native entry keeps ACTIVATE until a
++ * healthy userspace ACK; a failed pending boot then selects the factory slot.
++ * The previous-reason ACTIVATE bit distinguishes these examined boot paths.
+  *
+  * Ladder: 0x11 init_early, 0x12 arch_initcall, 0x13 late_initcall,
+  *         0x20.. userspace (/init via devmem), 0xEE panic.
+@@ -20,6 +21,7 @@
+ #include <linux/kernel.h>
+ #include <linux/string.h>
+ #include "panic-marker.h"
++#include <asm/cudy-boot-policy.h>
+ #include <linux/panic.h>
+ #include <linux/panic_notifier.h>
+ #include <linux/notifier.h>
+@@ -32,7 +34,6 @@
+ 
+ #define BCM96764_RESET_REASON_PHYS	0xff802628UL
+ #define BCM96764_MARK_MASK		0xff000000U
+-#define BCM96764_STEADY_STATE		0x34U	/* LINUX_RUN | WATCHDOG */
+ 
+ /* brcm,bcm6345-wdt @ periph+0x480, 50 MHz (stock DTB timeout-sec = 80).
+  * U-Boot never arms it; we arm it once so a hang in this kernel becomes a
+@@ -95,16 +96,15 @@
+ 	void __iomem *wdt = PERIPH_VIRT(BCM96764_WDT_PHYS);
+ 	u32 v;
+ 
+-	/* keep [23:8] (old reason / img id / failed count / bit22),
+-	 * clear ACTIVATE, declare steady state so TPL never falls back to us */
+-	v = (readl_relaxed(rr) & 0x00ffff00U) | BCM96764_STEADY_STATE;
++	/* Match the pending/onceboot policy armed by the first ARM instructions. */
++	v = cudy_boot_entry_reason(readl_relaxed(rr));
+ 	writel_relaxed(v, rr);
+ 	dsb(sy);
+ 	bcm96764_mark_io(rr, 0x1C);
+ 
+-	panic_timeout = 5;	/* panic -> SW reset -> stock slot, marker kept */
+-
+-	/* arm the hardware watchdog: hang -> reset -> stock slot, marker kept */
++	panic_timeout = 5;	/* reset; a pending boot selects the factory slot */
++
++	/* Arm the watchdog; a pending ACTIVATE survives a hang/reset. */
+ 	writel_relaxed(BCM96764_WDT_HZ * BCM96764_WDT_SECS, wdt + WDT_VAL_REG);
+ 	writel_relaxed(WDT_CTL_START1, wdt + WDT_CTL_REG);
+ 	writel_relaxed(WDT_CTL_START2, wdt + WDT_CTL_REG);
+@@ -131,7 +131,7 @@
+ 
+ /* Safety deadline: stop kicking after this many seconds after boot, so a
+  * userspace that came up but cannot be reached (no SSH) still falls back to
+- * the committed stock slot via the watchdog instead of needing a power cycle.
++ * the factory slot while pending instead of needing a power cycle.
+  * Extend from userspace by writing seconds to /proc/bcm96764_wdt_kick_secs;
+  * 0 disables the deadline (the kernel keeps kicking for good). */
+ static unsigned long bcm96764_wdt_kick_secs = 60;
+@@ -187,6 +187,32 @@
+ 
+ #include <linux/proc_fs.h>
+ #include <linux/uaccess.h>
++static ssize_t cudy_boot_success_write(struct file *f, const char __user *buf,
++				      size_t len, loff_t *off)
++{
++	char ack[2];
++	u32 reason;
++
++	if (len != sizeof(ack))
++		return -EINVAL;
++	if (copy_from_user(ack, buf, sizeof(ack)))
++		return -EFAULT;
++	if (ack[0] != '1' || ack[1] != '\n')
++		return -EINVAL;
++	reason = readl_relaxed(bcm96764_rr);
++	writel_relaxed(cudy_boot_success_reason(reason), bcm96764_rr);
++	dsb(sy);
++	if ((readl_relaxed(bcm96764_rr) & 255U) != CUDY_BOOT_HEALTHY_REASON)
++		return -EIO;
++	if (reason & 1)
++		pr_info("cudy: userspace confirmed boot; ACTIVATE cleared\n");
++	return len;
++}
++
++static const struct proc_ops cudy_boot_success_ops = {
++	.proc_write = cudy_boot_success_write,
++};
++
+ static ssize_t bcm96764_wdt_secs_write(struct file *f, const char __user *buf, size_t len, loff_t *off)
+ {
+ 	char tmp[16];
+@@ -212,6 +238,7 @@
+ static int __init bcm96764_mark_arch_init(void)
+ {
+ 	proc_create("bcm96764_wdt_kick_secs", 0200, NULL, &bcm96764_wdt_secs_ops);
++	proc_create("cudy_boot_success", 0200, NULL, &cudy_boot_success_ops);
+ 	atomic_notifier_chain_register(&panic_notifier_list, &bcm96764_panic_nb);
+ 	register_reboot_notifier(&bcm96764_reboot_nb);
+ 	timer_setup(&bcm96764_wdt_timer, bcm96764_wdt_kick, 0);

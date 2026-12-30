@@ -1,0 +1,34 @@
+/dts-v1/;
+/ {
+	description = "Cudy WR3600 R77 - OpenWrt build 41";
+	#address-cells = <1>;
+	images {
+		kernel {
+			description = "Linux 6.6.162-cudy-current";
+			data = /incbin/("Image.lzma");
+			type = "kernel";
+			os = "linux";
+			arch = "arm";
+			compression = "lzma";
+			load = <0x00108000>;
+			entry = <0x00108000>;
+			hash-1 { algo = "sha256"; };
+		};
+		fdt_96764SV1 {
+			description = "dtb";
+			data = /incbin/("fdt.dtb");
+			type = "flat_dt";
+			arch = "arm";
+			compression = "none";
+			hash-1 { algo = "sha256"; };
+		};
+	};
+	configurations {
+		default = "conf_lx_96764SV1";
+		conf_lx_96764SV1 {
+			description = "BRCM 63xxx linux";
+			kernel = "kernel";
+			fdt = "fdt_96764SV1";
+		};
+	};
+};

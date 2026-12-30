@@ -1,0 +1,25 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+[ "$INTERFACE" = wan ] || exit 0
+case "$ACTION" in ifup|ifupdate) ;; *) exit 0 ;; esac
+[ "$(uci -q get adguardhome.config.wan_dns)" = 1 ] || exit 0
+/etc/init.d/adguardhome enabled || exit 0
+
+set -eu
+status=$(ubus -t 5 call network.interface dump)
+servers=$(printf '%s\n' "$status" | /usr/libexec/cudy-adguard-wan-dns)
+directory=/var/run/cudy-adguard-dns
+test ! -L "$directory"
+mkdir -p "$directory"
+test "$(ls -ldn "$directory" | awk '{print $3}')" = "$(id -u)"
+chmod 755 "$directory"
+target=$directory/upstreams
+test ! -L "$target"
+test ! -e "$target" || test -f "$target"
+temporary=$(mktemp "$directory/upstreams.XXXXXX")
+trap 'rm -f "$temporary"' EXIT
+printf '%s\n' "$servers" > "$temporary"
+if cmp -s "$temporary" "$target"; then exit 0; fi
+chmod 644 "$temporary"
+mv -f "$temporary" "$target"
+/etc/init.d/adguardhome restart

@@ -1,0 +1,5 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# No remote release downloads or synthetic boot metadata.
+printf '%s\n' '{"ok":false,"state":"blocked","error":"Updates require stock firmware over Ethernet. Slot switching is blocked until bootstate is verified on this device."}'
+exit 1

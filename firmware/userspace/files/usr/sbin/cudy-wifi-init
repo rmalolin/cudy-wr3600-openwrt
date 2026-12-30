@@ -1,0 +1,41 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+set -eu
+
+wifi66_load() {
+	local name="$1"; shift
+	[ -d "/sys/module/$name" ] || insmod "$modules/$name.ko" "$@"
+}
+
+. /etc/cudy-release
+[ "$CUDY_MODEL" = WR3600-V1.0 ]
+modules="/lib/modules/$(uname -r)"
+sha256sum -c /etc/cudy-board.sha256
+cd "$modules"
+sha256sum -c cudy-wifi.sha256
+[ ! -d /sys/module/wl ] || {
+	logger -t wifi66 'Wi-Fi already attached; hardware reload refused'
+	exit 1
+}
+base=$(cat /sys/class/net/eth1/address)
+case "$base" in ??:??:??:??:??:??) ;; *) exit 1;; esac
+wifi66_load cfg80211 ieee80211_regdom=RU
+iw reg set RU
+wifi66_load h30_ubus_all port_mask=127
+wifi66_load vpcie66
+wifi66_load h30_irqgate
+wifi66_load bcm_shim xmit_handshake=1 skb_bridge_selftest=1 skb_failure_trace=1 et0macaddr="$base"
+[ "$(cat /sys/module/bcm_shim/parameters/wl_mlo_config)" = '-1 -1 -1 -1' ]
+wifi66_load h30_bpm_live enable=1 disable_xpm=1
+/usr/bin/insmodf "$modules/wlshared.ko"
+/usr/bin/insmodf "$modules/hnd.ko"
+hnd=$(cat /sys/module/hnd/sections/.text)
+case "$hnd" in 0xbf[0-9a-fA-F]*) ;; *) exit 1;; esac
+# RX allocation needs HND's real text base before wl can attach.
+echo "$hnd" > /sys/module/bcm_shim/parameters/open_trace_hnd_text
+/usr/bin/insmodf "$modules/wl.ko"
+for irq in 30 31 33 34 35 40 41 43 44 45; do
+	grep -q "^ *$irq:.*wl" /proc/interrupts
+	echo "$irq" > /sys/module/h30_irqgate/parameters/release
+done
+logger -t wifi66 'hardware attached; APs remain controlled by netifd'

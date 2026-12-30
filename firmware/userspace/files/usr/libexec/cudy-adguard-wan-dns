@@ -1,0 +1,31 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# IPv4 DHCP profile: emit plain upstream addresses, never resolv.conf syntax.
+exec jq -er '
+def valid_octet:
+  length >= 1 and length <= 3 and (length == 1 or .[0:1] != "0") and
+  all(explode[]; . >= 48 and . <= 57);
+def valid_dns:
+  if type != "string" then false else
+    split(".") as $parts |
+    if ($parts | length) != 4 or
+       any($parts[]; valid_octet | not)
+    then false else
+      ($parts | map(tonumber)) as $n |
+      all($n[]; . <= 255) and $n[0] > 0 and $n[0] < 224 and
+      $n[0] != 127 and ($n[0] != 169 or $n[1] != 254)
+    end
+  end;
+.interface as $interfaces |
+[$interfaces[] | .["ipv4-address"][]?.address] as $own |
+[$interfaces[] | select(.interface == "wan" and .up == true)] as $wan |
+if ($wan | length) != 1 then error("WAN is not ready") else
+  $wan[0]["dns-server"] as $servers |
+  if ($servers | type) != "array" then error("WAN DNS is missing") else
+    if ($servers | length) == 0 or
+       (all($servers[]; . as $ip | valid_dns and ($own | index($ip) | not)) | not)
+    then error("WAN DNS is empty, invalid or points at this router") else
+      reduce $servers[] as $ip ([]; if index($ip) == null then . + [$ip] else . end) | .[]
+    end
+  end
+end'

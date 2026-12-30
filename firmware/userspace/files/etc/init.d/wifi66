@@ -1,0 +1,14 @@
+#!/bin/sh /etc/rc.common
+# SPDX-License-Identifier: GPL-2.0-only
+START=18
+STOP=92
+
+start() {
+	# A separate shell preserves errexit when rc.common checks our status.
+	/usr/sbin/cudy-wifi-init
+}
+
+stop() {
+	# netifd owns AP teardown; shared hardware unload is not qualified.
+	logger -t wifi66 'hardware retained; AP lifecycle belongs to netifd'
+}

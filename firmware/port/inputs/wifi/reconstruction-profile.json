@@ -1,0 +1,13 @@
+{
+  "status": "experimental-not-qualified",
+  "native_probe_sha256": "b1b11ad7bbc2d3dd1599dd2891a5609e2ae194e96d450cdec4e4e46ae790f4d6",
+  "stock_sha256": {
+    "wl": "b111d36266271db976f07d4f5b4f24736e8b3d0cce69b557407f76235ddd889d",
+    "hnd": "221733c82e8b8c1ef436315698e8cd90f6d859874440cf576cb58c1c526eb5d3",
+    "wlshared": "5dc8ddd18e7b48060519d28e36c7eba50a0cd72872838da0b2aa4e2ff70bccc0"
+  },
+  "recipes_sha256": {
+    "wl": "d51cbc20bd854d595681250e65d4d6672176fba059602c825a7008c43ab25569",
+    "hnd": "b488a75f4a91c4c1e4c27c2f3436df9d6c65acdb8fe7861965abcac77996c463"
+  }
+}

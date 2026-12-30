@@ -1,0 +1,486 @@
+{
+  "status": "experimental-reference-reconstruction-only",
+  "stock_sha256": "221733c82e8b8c1ef436315698e8cd90f6d859874440cf576cb58c1c526eb5d3",
+  "reference_sha256": "7e657377bf7bc9acbd509611dbf74b78dcb235169fc9d0bbb5484fdacb3288d6",
+  "steps": [
+    "patch_vermagic to reference 6.6.93 value",
+    "expand __ksymtab 8 to 12 bytes",
+    "move module init/exit relocations to reference layout (204/392), not a new-kernel ABI proof",
+    "fix_pv_table, then explicit text preimage-checked substitutions",
+    "append ordered renamed imports as packed NUL strings; align total growth to 4 bytes"
+  ],
+  "instruction_substitutions": [
+    {
+      "function": "linux_pktget",
+      "text_offset": "0x1ad30",
+      "before": "0xe3c3303f",
+      "after": "0xee1d3f70",
+      "observed_before": "e3c3303f \tbic\tr3, r3, #63\t@ 0x3f",
+      "observed_after": "ee1d3f70 \tmrc\t15, 0, r3, cr13, cr0, {3}"
+    },
+    {
+      "function": "osl_attach",
+      "text_offset": "0x194d0",
+      "before": "0xe3c3303f",
+      "after": "0xee1d3f70",
+      "observed_before": "e3c3303f \tbic\tr3, r3, #63\t@ 0x3f",
+      "observed_after": "ee1d3f70 \tmrc\t15, 0, r3, cr13, cr0, {3}"
+    },
+    {
+      "function": "osl_dma_alloc_contiguous",
+      "text_offset": "0x19c64",
+      "before": "0xe3c2203f",
+      "after": "0xee1d2f70",
+      "observed_before": "e3c2203f \tbic\tr2, r2, #63\t@ 0x3f",
+      "observed_after": "ee1d2f70 \tmrc\t15, 0, r2, cr13, cr0, {3}"
+    },
+    {
+      "function": "osl_dma_alloc_contiguous",
+      "text_offset": "0x19c9c",
+      "before": "0xe594910c",
+      "after": "0xe3a09000",
+      "observed_before": "e594910c \tldr\tr9, [r4, #268]\t@ 0x10c",
+      "observed_after": "e3a09000 \tmov\tr9, #0"
+    },
+    {
+      "function": "osl_dma_alloc_contiguous",
+      "text_offset": "0x19ca8",
+      "before": "0xe5942118",
+      "after": "0xe59421e8",
+      "observed_before": "e5942118 \tldr\tr2, [r4, #280]\t@ 0x118",
+      "observed_after": "e59421e8 \tldr\tr2, [r4, #488]\t@ 0x1e8"
+    },
+    {
+      "function": "osl_dma_alloc_contiguous",
+      "text_offset": "0x19cac",
+      "before": "0xe594311c",
+      "after": "0xe59431ec",
+      "observed_before": "e594311c \tldr\tr3, [r4, #284]\t@ 0x11c",
+      "observed_after": "e59431ec \tldr\tr3, [r4, #492]\t@ 0x1ec"
+    },
+    {
+      "function": "osl_dma_free_contiguous",
+      "text_offset": "0x19e74",
+      "before": "0xe595510c",
+      "after": "0xe3a05000",
+      "observed_before": "e595510c \tldr\tr5, [r5, #268]\t@ 0x10c",
+      "observed_after": "e3a05000 \tmov\tr5, #0"
+    },
+    {
+      "function": "osl_dma_map",
+      "text_offset": "0x1a060",
+      "before": "0xe591e10c",
+      "after": "0xe3a0e000",
+      "observed_before": "e591e10c \tldr\tlr, [r1, #268]\t@ 0x10c",
+      "observed_after": "e3a0e000 \tmov\tlr, #0"
+    },
+    {
+      "function": "osl_dma_map",
+      "text_offset": "0x1a084",
+      "before": "0xe3a06024",
+      "after": "0xe3a06020",
+      "observed_before": "e3a06024 \tmov\tr6, #36\t@ 0x24",
+      "observed_after": "e3a06020 \tmov\tr6, #32"
+    },
+    {
+      "function": "osl_dma_map",
+      "text_offset": "0x1a0bc",
+      "before": "0xe593310c",
+      "after": "0xe3a03000",
+      "observed_before": "e593310c \tldr\tr3, [r3, #268]\t@ 0x10c",
+      "observed_after": "e3a03000 \tmov\tr3, #0"
+    },
+    {
+      "function": "osl_dma_sync",
+      "text_offset": "0x19f78",
+      "before": "0xe59c110c",
+      "after": "0xe3a01000",
+      "observed_before": "e59c110c \tldr\tr1, [ip, #268]\t@ 0x10c",
+      "observed_after": "e3a01000 \tmov\tr1, #0"
+    },
+    {
+      "function": "osl_dma_sync",
+      "text_offset": "0x19fbc",
+      "before": "0xe59c110c",
+      "after": "0xe3a01000",
+      "observed_before": "e59c110c \tldr\tr1, [ip, #268]\t@ 0x10c",
+      "observed_after": "e3a01000 \tmov\tr1, #0"
+    },
+    {
+      "function": "osl_dma_unmap",
+      "text_offset": "0x1a174",
+      "before": "0xe592210c",
+      "after": "0xe3a02000",
+      "observed_before": "e592210c \tldr\tr2, [r2, #268]\t@ 0x10c",
+      "observed_after": "e3a02000 \tmov\tr2, #0"
+    },
+    {
+      "function": "osl_malloc",
+      "text_offset": "0x199d0",
+      "before": "0xe3c3303f",
+      "after": "0xee1d3f70",
+      "observed_before": "e3c3303f \tbic\tr3, r3, #63\t@ 0x3f",
+      "observed_after": "ee1d3f70 \tmrc\t15, 0, r3, cr13, cr0, {3}"
+    },
+    {
+      "function": "osl_pci_bus",
+      "text_offset": "0x1976c",
+      "before": "0xe593007c",
+      "after": "0xe5930070",
+      "observed_before": "e593007c \tldr\tr0, [r3, #124]\t@ 0x7c",
+      "observed_after": "e5930070 \tldr\tr0, [r3, #112]\t@ 0x70"
+    },
+    {
+      "function": "osl_pkt_reset",
+      "text_offset": "0x1aac8",
+      "before": "0xe282c040",
+      "after": "0xe1a0c002",
+      "observed_before": "e282c040 \tadd\tip, r2, #64\t@ 0x40",
+      "observed_after": "e1a0c002 \tmov\tip, r2"
+    },
+    {
+      "function": "osl_preempt_disable",
+      "text_offset": "0x1a1cc",
+      "before": "0xe3c3303f",
+      "after": "0xee1d3f70",
+      "observed_before": "e3c3303f \tbic\tr3, r3, #63\t@ 0x3f",
+      "observed_after": "ee1d3f70 \tmrc\t15, 0, r3, cr13, cr0, {3}"
+    },
+    {
+      "function": "osl_preempt_enable",
+      "text_offset": "0x1a1e8",
+      "before": "0xe3c3303f",
+      "after": "0xee1d3f70",
+      "observed_before": "e3c3303f \tbic\tr3, r3, #63\t@ 0x3f",
+      "observed_after": "ee1d3f70 \tmrc\t15, 0, r3, cr13, cr0, {3}"
+    },
+    {
+      "function": null,
+      "text_offset": "0x257cc",
+      "before": "0xe5913190",
+      "after": "0xe5913258",
+      "observed_before": "ldr r3, [r1, #400]",
+      "observed_after": "ldr r3, [r1, #600]",
+      "limitation": "Unlabelled text outside STT_FUNC extents; PCI resource interpretation requires audit. Nearby branches retain offset 400."
+    },
+    {
+      "function": null,
+      "text_offset": "0x2584c",
+      "before": "0xe5913190",
+      "after": "0xe5913258",
+      "observed_before": "ldr r3, [r1, #400]",
+      "observed_after": "ldr r3, [r1, #600]",
+      "limitation": "Unlabelled text outside STT_FUNC extents; PCI resource interpretation requires audit. Nearby branches retain offset 400."
+    }
+  ],
+  "renames": [
+    {
+      "before": "kfree",
+      "after": "bcm419_hnd_kfree",
+      "reference_string_offset": 16469,
+      "relocations": [
+        {
+          "section": ".rel.text",
+          "offset": "0x195d0",
+          "type": 28
+        },
+        {
+          "section": ".rel.text",
+          "offset": "0x19650",
+          "type": 28
+        },
+        {
+          "section": ".rel.text",
+          "offset": "0x1965c",
+          "type": 29
+        },
+        {
+          "section": ".rel.text",
+          "offset": "0x19ab4",
+          "type": 29
+        },
+        {
+          "section": ".rel.text",
+          "offset": "0x19c04",
+          "type": 29
+        },
+        {
+          "section": ".rel.text",
+          "offset": "0x1a974",
+          "type": 29
+        },
+        {
+          "section": ".rel.text",
+          "offset": "0x1b3c0",
+          "type": 28
+        }
+      ]
+    },
+    {
+      "before": "__pskb_copy_fclone",
+      "after": "bcm419___pskb_copy_fclone",
+      "reference_string_offset": 16486,
+      "relocations": [
+        {
+          "section": ".rel.text",
+          "offset": "0x1b12c",
+          "type": 28
+        }
+      ]
+    },
+    {
+      "before": "arch_setup_dma_ops",
+      "after": "bcm419_arch_setup_dma_ops",
+      "reference_string_offset": 16512,
+      "relocations": [
+        {
+          "section": ".rel.text",
+          "offset": "0x1b5a8",
+          "type": 28
+        }
+      ]
+    },
+    {
+      "before": "kmem_cache_alloc",
+      "after": "bcm419_kmem_cache_alloc",
+      "reference_string_offset": 16538,
+      "relocations": [
+        {
+          "section": ".rel.text",
+          "offset": "0x19504",
+          "type": 28
+        },
+        {
+          "section": ".rel.text",
+          "offset": "0x19524",
+          "type": 28
+        },
+        {
+          "section": ".rel.text",
+          "offset": "0x1b584",
+          "type": 28
+        }
+      ]
+    },
+    {
+      "before": "ioremap",
+      "after": "bcm419_ioremap",
+      "reference_string_offset": 16562,
+      "relocations": [
+        {
+          "section": ".rel.text",
+          "offset": "0x1f4",
+          "type": 28
+        },
+        {
+          "section": ".rel.text",
+          "offset": "0x238",
+          "type": 28
+        },
+        {
+          "section": ".rel.text",
+          "offset": "0x11d8",
+          "type": 28
+        },
+        {
+          "section": ".rel.text",
+          "offset": "0x1558",
+          "type": 28
+        },
+        {
+          "section": ".rel.text",
+          "offset": "0x1a8c",
+          "type": 28
+        },
+        {
+          "section": ".rel.text",
+          "offset": "0x1c54",
+          "type": 28
+        },
+        {
+          "section": ".rel.text",
+          "offset": "0x27a8",
+          "type": 28
+        },
+        {
+          "section": ".rel.text",
+          "offset": "0x20500",
+          "type": 28
+        },
+        {
+          "section": ".rel.text",
+          "offset": "0x2475c",
+          "type": 28
+        },
+        {
+          "section": ".rel.text",
+          "offset": "0x2574c",
+          "type": 28
+        },
+        {
+          "section": ".rel.text",
+          "offset": "0x259f4",
+          "type": 28
+        }
+      ]
+    },
+    {
+      "before": "dma_alloc_from_dev_coherent",
+      "after": "bcm419_dma_alloc_from_dev_coherent",
+      "reference_string_offset": 16577,
+      "relocations": [
+        {
+          "section": ".rel.text",
+          "offset": "0x19cc8",
+          "type": 28
+        },
+        {
+          "section": ".rel.text",
+          "offset": "0x19d6c",
+          "type": 28
+        }
+      ]
+    },
+    {
+      "before": "__netdev_alloc_skb",
+      "after": "bcm419___netdev_alloc_skb",
+      "reference_string_offset": 16612,
+      "relocations": [
+        {
+          "section": ".rel.text",
+          "offset": "0x1ad50",
+          "type": 28
+        }
+      ]
+    },
+    {
+      "before": "skb_clone",
+      "after": "bcm419_skb_clone",
+      "reference_string_offset": 16638,
+      "relocations": [
+        {
+          "section": ".rel.text",
+          "offset": "0x1b090",
+          "type": 28
+        }
+      ]
+    },
+    {
+      "before": "dma_release_from_dev_coherent",
+      "after": "bcm419_dma_release_from_dev_coherent",
+      "reference_string_offset": 16655,
+      "relocations": [
+        {
+          "section": ".rel.text",
+          "offset": "0x19e98",
+          "type": 28
+        }
+      ]
+    },
+    {
+      "before": "__kmalloc",
+      "after": "bcm419___kmalloc",
+      "reference_string_offset": 16692,
+      "relocations": [
+        {
+          "section": ".rel.text",
+          "offset": "0x199f8",
+          "type": 28
+        },
+        {
+          "section": ".rel.text",
+          "offset": "0x19bd4",
+          "type": 28
+        }
+      ]
+    },
+    {
+      "before": "___pskb_trim",
+      "after": "bcm419_mixed____pskb_trim",
+      "reference_string_offset": 16709,
+      "relocations": [
+        {
+          "section": ".rel.text",
+          "offset": "0x27cd0",
+          "type": 29
+        }
+      ]
+    },
+    {
+      "before": "skb_cb_zero",
+      "after": "bcm419_skb_cb_zero",
+      "reference_string_offset": 16735,
+      "relocations": [
+        {
+          "section": ".rel.text",
+          "offset": "0x282dc",
+          "type": 28
+        }
+      ]
+    },
+    {
+      "before": "skb_pull",
+      "after": "bcm419_mixed_skb_pull",
+      "reference_string_offset": 16754,
+      "relocations": [
+        {
+          "section": ".rel.text",
+          "offset": "0x27dcc",
+          "type": 29
+        },
+        {
+          "section": ".rel.text",
+          "offset": "0x282f8",
+          "type": 28
+        }
+      ]
+    },
+    {
+      "before": "skb_push",
+      "after": "bcm419_mixed_skb_push",
+      "reference_string_offset": 16776,
+      "relocations": [
+        {
+          "section": ".rel.text",
+          "offset": "0x27d88",
+          "type": 29
+        }
+      ]
+    },
+    {
+      "before": "skb_queue_purge",
+      "after": "bcm419_skb_queue_purge",
+      "reference_string_offset": 16798,
+      "relocations": [
+        {
+          "section": ".rel.text",
+          "offset": "0x1b2d4",
+          "type": 29
+        }
+      ]
+    },
+    {
+      "before": "skb_bpm_tainted",
+      "after": "bcm419_skb_bpm_tainted",
+      "reference_string_offset": 16821,
+      "relocations": [
+        {
+          "section": ".rel.text",
+          "offset": "0x27ea8",
+          "type": 28
+        },
+        {
+          "section": ".rel.text",
+          "offset": "0x27f04",
+          "type": 28
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "DMA-ops bypass, preemption, task pointer and skb changes require semantic audit before use.",
+    "Matching the published reference does not establish correctness.",
+    "No module loading, force loading or router installation authorized by this data.",
+    "Two additional changed words occur outside STT_FUNC extents; function-only comparison misses them."
+  ]
+}

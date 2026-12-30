@@ -1,0 +1,16 @@
+[
+  {
+    "name": "go-sdk",
+    "filename": "go1.27.4.linux-amd64.tar.gz",
+    "url": "https://go.dev/dl/go1.27.4.linux-amd64.tar.gz",
+    "sha256": "7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840",
+    "bytes": 70680823
+  },
+  {
+    "name": "adguard-frontend",
+    "filename": "AdGuardHome_frontend.tar.gz",
+    "url": "https://github.com/AdguardTeam/AdGuardHome/releases/download/v0.107.80/AdGuardHome_frontend.tar.gz",
+    "sha256": "f01f3c7713a8190dd0aaaf18c3f9a0e38235c21d696325bfca9dc681e389d894",
+    "bytes": 2579420
+  }
+]

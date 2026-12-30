@@ -1,0 +1,33 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# wl66-chan interface band channel HT20|VHT80 pre|post [txpower-dBm]
+set -eu
+T=/usr/bin/wl66ctl
+ifn=${1:?}; band=${2:?}; channel=${3:?}; htmode=${4:?}; phase=${5:?}
+power=${6:-10}
+case "$ifn:$band" in wl0:5g|wl1:2g) ;; *) exit 1;; esac
+case "$band:$htmode" in
+	2g:HT20|5g:HT20) spec="$channel" ;;
+	5g:VHT80) spec="$channel/80" ;;
+	*) echo 'Unsupported radio width' >&2; exit 1;;
+esac
+case "$band:$channel" in
+	2g:[1-9]|2g:1[0-3]|5g:36|5g:40|5g:44|5g:48) ;;
+	*) echo 'Unsupported channel (DFS is not qualified)' >&2; exit 1;;
+esac
+case "$power" in [1-9]|1[0-9]|20) ;; *) exit 1;; esac
+case "$phase" in
+pre)
+	ip link set dev "$ifn" down
+	"$T" "$ifn" eht enab 0
+	"$T" "$ifn" chanspec "$spec"
+	;;
+post)
+	if [ "$htmode" = VHT80 ]; then
+		actual=$("$T" "$ifn" chanspec)
+		[ "${actual%% *}" = "5g$spec" ] || { echo "Unexpected channel: $actual" >&2; exit 1; }
+	fi
+	"$T" "$ifn" setint qtxpower "$((power * 4))"
+	;;
+*) exit 1;;
+esac

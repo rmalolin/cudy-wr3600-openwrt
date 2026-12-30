@@ -1,0 +1,10 @@
+{
+    "luci-app-cudyupdate": {
+        "description": "Read-only firmware update instructions",
+        "read": {
+            "file": {
+                "/etc/cudy-release": ["read"]
+            }
+        }
+    }
+}
