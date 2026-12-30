@@ -1,0 +1,27 @@
+name: Ошибка импорта или сборки
+description: Проблема с патчем LuCI на Cudy WR3600
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Не вставляй конфиги, ключи, пароли, адреса или полные логи.
+        Для уязвимости [создай закрытый отчёт](https://github.com/rmalolin/cudy-wr3600-openwrt/security/advisories/new).
+  - type: input
+    id: versions
+    attributes:
+      label: Модель, ревизия и версии OpenWrt и luci-proto-amneziawg
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Как повторить ошибку
+      description: Опиши действия на вымышленных данных. Укажи, где проявилась ошибка — на компьютере или роутере.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Что ожидалось и что произошло
+    validations:
+      required: true

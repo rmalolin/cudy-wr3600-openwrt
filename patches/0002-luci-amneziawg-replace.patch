@@ -1,0 +1,87 @@
+--- a/www/luci-static/resources/protocol/amneziawg.js
++++ b/www/luci-static/resources/protocol/amneziawg.js
+@@ -281 +281 @@
+-		o.inputtitle = _('Load configuration…');
++		o.inputtitle = s.section == '__AWG_INTERFACE__' ? 'Заменить конфиг…' : _('Load configuration…');
+@@ -470 +470 @@
+-		ss.parseConfig = function(data) {
++		ss.parseConfig = function(data, replaceWarp) {
+@@ -490,0 +491,2 @@
++					if (replaceWarp && Object.prototype.hasOwnProperty.call(s, section + '_' + key.toLowerCase()))
++						return 'Повторяющийся параметр в конфиге.';
+@@ -567,0 +570,3 @@
++				if (replaceWarp && !pconf.peer_allowedips)
++					return 'В секции [Peer] отсутствует AllowedIPs.';
++
+@@ -588,2 +593,6 @@
+-				if (pconf.peer_persistentkeepalive == 'off' || pconf.peer_persistentkeepalive == '0')
+-					delete pconf.peer_persistentkeepalive;
++				if (pconf.peer_persistentkeepalive == 'off' || pconf.peer_persistentkeepalive == '0') {
++					if (replaceWarp)
++						pconf.peer_persistentkeepalive = null;
++					else
++						delete pconf.peer_persistentkeepalive;
++				}
+@@ -602 +611,2 @@
+-			    config = this.parseConfig(input);
++			    replaceWarp = mode == 'full' && s.section == '__AWG_INTERFACE__',
++			    config = this.parseConfig(input, replaceWarp);
+@@ -613 +623,25 @@
+-				if (prv && prv != config.interface_privatekey && !confirm(_('Overwrite the current settings with the imported configuration?')))
++				let current;
++				if (replaceWarp) {
++					const existing = uci.sections('network', 'amneziawg___AWG_INTERFACE__');
++					const peer = config.peers[0];
++					const reject = function(message) {
++						error.firstChild.data = message;
++						error.style.display = 'block';
++					};
++
++					if (existing.length != 1 || existing[0].disabled == '1')
++						return reject('Для замены нужен один действующий peer в __AWG_INTERFACE__.');
++					current = existing[0];
++					if ((input.match(/^\s*\[Interface\]\s*(?:#.*)?$/gim) || []).length != 1 ||
++					    config.peers.length != 1 || !peer.peer_publickey || !peer.peer_endpoint || +peer.peer_endpoint[1] < 1)
++						return reject('Нужны одна секция [Interface] и один [Peer] с PublicKey и Endpoint.');
++					if (!config.interface_address?.some(addr => /^\d+\./.test(addr)) ||
++					    !peer.peer_allowedips.includes('0.0.0.0/0'))
++						return reject('Для Podkop нужны IPv4-адрес интерфейса и 0.0.0.0/0 в AllowedIPs.');
++					if (config.interface_mtu && (!/^\d+$/.test(config.interface_mtu) ||
++					    +config.interface_mtu < 1280 || +config.interface_mtu > 8940))
++						return reject('MTU должен быть от 1280 до 8940.');
++					if (!confirm('Заменить конфиг __AWG_INTERFACE__ и текущий peer? DNS и правила Podkop сохранятся. Для активации нажмите Save & Apply.'))
++						return;
++				}
++				else if (prv && prv != config.interface_privatekey && !confirm(_('Overwrite the current settings with the imported configuration?')))
+@@ -616,0 +651,2 @@
++					if (replaceWarp && (!keypair?.priv || !keypair.pub))
++						throw new Error('Не удалось проверить ключ AmneziaWG.');
+@@ -646,0 +683,19 @@
++					if (replaceWarp) {
++						const peer = config.peers[0];
++						if (config.interface_mtu)
++							s.getOption('mtu').getUIElement(s.section).setValue(config.interface_mtu);
++
++						return s.map.save(function() {
++							const sid = current['.name'];
++							const keep = peer.peer_persistentkeepalive === undefined
++								? current.persistent_keepalive : peer.peer_persistentkeepalive;
++							uci.set('network', sid, 'public_key', peer.peer_publickey);
++							uci.set('network', sid, 'preshared_key', peer.peer_presharedkey || null);
++							uci.set('network', sid, 'allowed_ips', peer.peer_allowedips);
++							uci.set('network', sid, 'endpoint_host', peer.peer_endpoint[0]);
++							uci.set('network', sid, 'endpoint_port', peer.peer_endpoint[1]);
++							uci.set('network', sid, 'persistent_keepalive', keep);
++							uci.set('network', sid, 'route_allowed_ips', '0');
++						}, true);
++					}
++
+@@ -673,0 +729,5 @@
++				}).catch(function(err) {
++					if (!replaceWarp)
++						throw err;
++					error.firstChild.data = 'Не удалось сохранить конфиг. Проверьте поля. Перед повтором отмените несохранённые изменения импорта.';
++					error.style.display = 'block';
+@@ -732 +792 @@
+-					E('p', _('Select, drag or paste a valid <em>*.conf</em> file below to configure the local AmneziaWG interface.'))
++					s.section == '__AWG_INTERFACE__' ? E('p', 'Выберите .conf или вставьте текст. Текущий peer будет заменён. DNS из файла не используется. При отсутствии MTU и PersistentKeepalive сохраняются текущие значения.') : E('p', _('Select, drag or paste a valid <em>*.conf</em> file below to configure the local AmneziaWG interface.'))
