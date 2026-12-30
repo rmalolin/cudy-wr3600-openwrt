@@ -1,20 +1,40 @@
-# Cudy WR3600 · OpenWrt
+# Cudy WR3600 V1.0 · OpenWrt 41
 
-[![Проверки LuCI](https://github.com/rmalolin/cudy-wr3600-openwrt/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/rmalolin/cudy-wr3600-openwrt/actions/workflows/test.yml)
-[![Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+[Скачать прошивку с установщиком для Linux x86-64](https://github.com/rmalolin/cudy-wr3600-openwrt/releases/download/v41/wr3600-41-installer-linux-x86_64.tar.xz) · [Установка](firmware/INSTALL.md) · [Исходники и сборка](firmware/BUILD.md) · [Релиз и SHA-256](https://github.com/rmalolin/cudy-wr3600-openwrt/releases/tag/v41)
 
-**Заменить конфиг…** — кнопка в LuCI для обновления профиля AmneziaWG. Новый профиль заменяет единственный активный peer на выбранном интерфейсе. Правила Podkop и текущий DNS сохраняются. На остальных интерфейсах работает обычный импорт.
+Экспериментальная прошивка для **Cudy WR3600 V1.0, ревизия R77, Broadcom BCM6764**. В комплекте Linux 6.6.162, пользовательская система OpenWrt 25.12.6, LuCI и сетевые сервисы. Ядро и файловая система уже собраны. Установщик формирует два образа для конкретной платы и проверяет их перед записью.
 
-В репозитории есть [патч](patches/0002-luci-amneziawg-replace.patch), скрипт сборки и тесты. Для установки нужен роутер с уже работающим OpenWrt. Образ прошивки и установщик для заводской ОС сюда не входят.
+> **Проверьте совместимость до записи.** Нужны заводская Cudy 2.3.12 в слоте 1, Ethernet и уже настроенный root-доступ по SSH с ключом Ed25519. На другой ревизии или при иной разметке остановитесь. Загружать архив в штатный веб-интерфейс или через sysupgrade нельзя.
 
-| Проверенная конфигурация | Значение |
+## Как установить
+
+1. Скачайте [архив установщика](https://github.com/rmalolin/cudy-wr3600-openwrt/releases/download/v41/wr3600-41-installer-linux-x86_64.tar.xz) и [контрольные суммы](https://github.com/rmalolin/cudy-wr3600-openwrt/releases/download/v41/SHA256SUMS). В [инструкции](firmware/INSTALL.md) есть команды загрузки и ссылка на официальный ZIP Cudy для извлечения драйверов.
+2. Запустите `probe` по кабелю. После проверки `prepare` соберёт образы на компьютере и предложит задать пароль.
+3. Пробная установка `trial` сохраняет локальную копию разделов и заменяет содержимое **слота 2**. Слот 1 остаётся заводским. Для выбора рабочего слота предусмотрено отдельное подтверждение после успешной проверки.
+
+Не публикуйте созданные установщиком образы и бэкапы. В них уже есть данные вашего устройства.
+
+## Состав сборки
+
+| Компонент | Что доступно |
 | --- | --- |
-| Роутер | Cudy WR3600 V1.0 (R77) |
-| Система | OpenWrt 25.12.6-userspace-candidate, локальная сборка 41 |
-| Интерфейс | `luci-proto-amneziawg 3.1.0-r1` |
-| Маршрутизация | Podkop, IPv4, один активный peer |
+| Wi-Fi | Профиль RU. 2,4 ГГц — канал 1, 20 МГц. 5 ГГц — канал 48, 80 МГц. Точки выключены до настройки SSID и WPA2-PSK |
+| AmneziaWG | Модуль и утилиты 3.1.20260812, импорт с заменой одного peer в LuCI для `awg0` |
+| Podkop 0.7.24 и sing-box 1.14.4 | Маршрутизация по правилам владельца |
+| youtubeUnblock 1.3.1 | Дополнительный профиль для перехода YouTube на TCP |
+| AdGuard Home 0.107.80 | Локальная фильтрация DNS |
 
-## Быстрая проверка
+Персональные VPN-профили и пароли отсутствуют. Сетевые сервисы настраиваются отдельно. Закрытые драйверы Wi-Fi извлекаются локально из файла Cudy 2.3.16. Подробности и лицензии — в [описании сборки](firmware/BUILD.md).
+
+## Что проверено
+
+Исходная 41-я работала на WR3600 R77. Для публичного комплекта повторно собраны ядро и модули, проверены архив, 44 теста, загрузочная логика, создание FIT и SquashFS, запись и возврат слота в симуляции. Установку с нуля на втором физическом роутере не проверяли.
+
+## Отдельный патч LuCI
+
+Для уже работающей прошивки с совместимым `luci-proto-amneziawg 3.1.0-r1` можно установить [только патч](docs/install.md). Кнопка «Заменить конфиг…» обновляет один активный peer и сохраняет текущие правила Podkop и DNS. На других интерфейсах остаётся обычный импорт.
+
+### Проверка импорта
 
 Понадобятся Git, Python 3.10+ и Node.js 22 или 24. Устанавливать пакеты через npm или pip не нужно.
 
@@ -26,7 +46,7 @@ python3 tools/amneziawg.py
 
 В Windows используй `python` вместо `python3`. Скрипт загружает [исходный модуль LuCI](https://github.com/Slava-Shchipunov/awg-openwrt/blob/03b62269e2edc168504f057cffaafda11b25ed92/luci-proto-amneziawg/htdocs/luci-static/resources/protocol/amneziawg.js), сверяет SHA-256, применяет патч во временной папке и запускает четыре теста импорта. Доступ к роутеру и профиль VPN для проверки не нужны.
 
-## Сборка для своего интерфейса
+### Сборка для своего интерфейса
 
 1. Сохрани исходный файл `/www/luci-static/resources/protocol/amneziawg.js` с роутера рядом с папкой репозитория под именем `original.js`. Сделай резервную копию сетевых настроек.
 2. Замени `vpn_demo` в команде на имя секции UCI своего интерфейса. Укажи новый файл за пределами репозитория.
@@ -39,7 +59,7 @@ python3 tools/amneziawg.py
 
 С параметром `--source` сборка проходит офлайн. Скрипт не подключается к роутеру и отказывается перезаписывать существующий файл.
 
-## Что проверено
+### Проверка на устройстве
 
 На WR3600 проверены загрузка изменённого модуля через LuCI и сохранение файла после перезагрузки. В тестах импорт работает с имитацией LuCI, UCI и RPC. Замену действующего VPN-профиля на устройстве проверяй отдельно.
 
@@ -47,10 +67,6 @@ python3 tools/amneziawg.py
 - [Ручное применение патча, импорт и проверка сервисов сборки 41](docs/wr3600-41.md)
 - [Как предложить изменение](CONTRIBUTING.md) · [Сообщить об уязвимости](SECURITY.md)
 
-## Лицензия
+## Лицензия патча LuCI
 
 [Apache-2.0](LICENSE). Патч изменяет обработчики импорта из [Slava-Shchipunov/awg-openwrt](https://github.com/Slava-Shchipunov/awg-openwrt/tree/03b62269e2edc168504f057cffaafda11b25ed92/luci-proto-amneziawg). [Лицензия исходного пакета](https://github.com/Slava-Shchipunov/awg-openwrt/blob/03b62269e2edc168504f057cffaafda11b25ed92/luci-proto-amneziawg/Makefile) также Apache-2.0.
-
-## English
-
-This community patch for the Cudy WR3600 V1.0 replaces a single AmneziaWG peer in LuCI while keeping Podkop routing and DNS intact. Run `python3 tools/amneziawg.py` to test against the pinned upstream module. Use `--source ../original.js --section vpn_demo --output ../amneziawg.js` for an offline build, substituting your UCI interface name. The script only writes a local file. This repository does not distribute firmware images.
